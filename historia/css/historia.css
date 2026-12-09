@@ -1,0 +1,429 @@
+/* ==========================================================
+   Divididos | historia/css/historia.css
+   Estilos específicos para la sección Historia y territorio.
+   Se carga después de ../css/estilos.css
+   ========================================================== */
+
+/* ---------- 1. Cabecera editorial de sección ---------- */
+.cabecera-historia {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 78vh;
+  padding-top: calc(var(--alto-encabezado) + 3rem);
+  padding-bottom: clamp(3.5rem, 8vw, 6rem);
+  overflow: hidden;
+  background-color: #0f0f0f;
+  color: #f4f3ef;
+}
+
+.cabecera-historia-foto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 118%;
+  object-fit: cover;
+  opacity: 0.34;
+}
+
+.cabecera-historia-contenido {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.cabecera-etiqueta {
+  color: var(--acento);
+  margin-bottom: 1.25rem;
+}
+
+.cabecera-titulo {
+  margin: 0 0 1.75rem;
+  font-size: clamp(2.8rem, 8.5vw, 7.2rem);
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.cabecera-bajada {
+  max-width: 44rem;
+  margin: 0;
+  font-size: clamp(1.08rem, 1.6vw, 1.32rem);
+  line-height: 1.65;
+  color: #f4f3ef;
+}
+
+/* ---------- 2. Fondos alternados: claro, oscuro y celeste ---------- */
+.bloque-claro {
+  background-color: #f4f3ef;
+  color: #0f0f0f;
+}
+
+.bloque-oscuro {
+  position: relative;
+  background-color: #0f0f0f;
+  color: #f4f3ef;
+}
+
+.bloque-celeste {
+  background-color: #cce3ec;
+  color: #0f0f0f;
+  border-top: 1px solid #0f0f0f;
+}
+
+/* ---------- 3. Jerarquía de títulos y párrafos ---------- */
+.titulo-protagonista {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.5rem, 6.4vw, 5.4rem);
+  line-height: 0.96;
+  text-transform: uppercase;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--filete);
+}
+
+.titulo-superior {
+  margin: 0;
+  font-size: clamp(2rem, 4.6vw, 3.8rem);
+  line-height: 1;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--filete);
+}
+
+.titulo-celeste {
+  border-bottom-color: #0f0f0f;
+}
+
+.subtitulo-mayuscula {
+  text-transform: uppercase;
+}
+
+.lectura-oeste {
+  max-width: 48rem;
+  font-size: clamp(1.08rem, 1.35vw, 1.22rem);
+  line-height: 1.75;
+}
+
+.lectura-destacada {
+  max-width: none;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.65;
+  color: #cce3ec;
+}
+
+.bloque-oscuro .lectura {
+  max-width: none;
+}
+
+.lectura-amplia {
+  max-width: none;
+  font-size: clamp(1.12rem, 1.4vw, 1.26rem);
+  line-height: 1.75;
+}
+
+/* ---------- 4. Cita destacada de Luca con foto de fondo ---------- */
+.cita-historia {
+  position: relative;
+  margin-top: 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(101, 166, 191, 0.35);
+}
+
+.cita-foto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  opacity: 0.28;
+}
+
+.cita-contenido {
+  position: relative;
+  z-index: 1;
+}
+
+.cita-luca {
+  font-size: clamp(1.7rem, 4.4vw, 3.8rem);
+  line-height: 1.08;
+}
+
+/* ---------- 5. Navegación al siguiente capítulo ---------- */
+.navegacion-capitulo {
+  border-top: 1px solid #0f0f0f;
+  background-color: #f4f3ef;
+}
+
+.capitulo-enlace {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: clamp(3rem, 7vw, 5rem);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+  text-decoration: none;
+  color: #0f0f0f;
+  transition: padding-left 0.35s ease, color 0.35s ease;
+}
+
+.capitulo-enlace:hover,
+.capitulo-enlace:focus-visible {
+  padding-left: 1rem;
+  color: var(--filete);
+}
+
+.capitulo-siguiente {
+  font-size: clamp(1.8rem, 4.5vw, 3.6rem);
+}
+
+/* ---------- 6. Responsive ---------- */
+@media (max-width: 767.98px) {
+  .cabecera-historia {
+    min-height: 68vh;
+  }
+}
+
+
+
+/* ---------- 7. Dinámica de eras (002 / La transformación) ---------- */
+.progreso-eras {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1200;
+  pointer-events: none;
+  background-color: transparent;
+}
+
+.progreso-eras-barra {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--acento);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.era-bloque {
+  position: relative;
+}
+
+.era-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.era-anio {
+  color: var(--acento);
+  white-space: nowrap;
+}
+
+.era-linea {
+  display: block;
+  flex: 1;
+  height: 1px;
+  background-color: rgba(101, 166, 191, 0.45);
+  transform-origin: left center;
+}
+
+.era-encabezado--oscuro .era-anio {
+  color: #0f0f0f;
+}
+
+.era-encabezado--oscuro .era-linea {
+  background-color: #0f0f0f;
+}
+
+.era-encabezado--filete .era-anio {
+  color: var(--filete);
+}
+
+.era-encabezado--filete .era-linea {
+  background-color: var(--filete);
+}
+
+.lectura-era {
+  max-width: 44rem;
+  font-size: clamp(1.08rem, 1.38vw, 1.24rem);
+  line-height: 1.78;
+}
+
+/* Marcos editoriales para fotografías de archivo */
+.marco-archivo {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(101, 166, 191, 0.4);
+  background-color: #161616;
+}
+
+.marco-archivo--borde-oscuro {
+  border-color: #0f0f0f;
+  box-shadow: 8px 8px 0 #0f0f0f;
+}
+
+.marco-archivo--filete {
+  border-color: var(--filete);
+}
+
+.foto-archivo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transform: scale(1.06);
+}
+
+/* Línea vertical cronológica en la etapa 1995 - 2000 */
+.recorrido-vertical {
+  position: relative;
+  padding-left: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.recorrido-vertical-linea {
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  left: 0;
+  width: 2px;
+  background-color: var(--filete);
+  transform-origin: top center;
+}
+
+@media (max-width: 767.98px) {
+  .marco-archivo--borde-oscuro {
+    box-shadow: 5px 5px 0 #0f0f0f;
+  }
+}
+
+/* ==========================================================
+   Estilos específicos para 003 / El vivo y Flores (vivo.html)
+   ========================================================== */
+
+/* Alto contraste para lectura sobre fondos claros y celestes */
+.vivo-texto-oscuro {
+  color: #0f0f0f;
+}
+
+.vivo-texto-oscuro strong {
+  font-weight: 700;
+  color: #0f0f0f;
+}
+
+.vivo-texto-claro {
+  color: #f4f3ef;
+}
+
+.vivo-texto-claro strong {
+  font-weight: 700;
+  color: #65a6bf;
+}
+
+/* Escalado tipográfico para igualar la altura de las columnas de imagen */
+.vivo-texto-equilibrado {
+  font-size: clamp(1.06rem, 1.3vw, 1.22rem);
+  line-height: 1.78;
+  margin: 0;
+}
+
+.vivo-texto-power {
+  font-size: clamp(1.16rem, 1.6vw, 1.44rem);
+  line-height: 1.82;
+  margin: 0;
+}
+
+.vivo-columna-texto {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.vivo-columna-centrada {
+  justify-content: center;
+}
+
+.vivo-epigrafe-oscuro {
+  color: rgba(15, 15, 15, 0.78);
+}
+
+/* Ficha de datos clave arriba de los bloques narrativos */
+.vivo-ficha-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(15, 15, 15, 0.22);
+}
+
+.vivo-ficha-celeste {
+  margin-top: 1.5rem;
+  border-bottom-color: rgba(15, 15, 15, 0.35);
+}
+
+.vivo-ficha-dato {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.vivo-ficha-etiqueta {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(15, 15, 15, 0.68);
+}
+
+.vivo-ficha-valor {
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  font-weight: 800;
+  color: #0f0f0f;
+  line-height: 1.15;
+}
+
+/* Proporción 4:3 controlada para alinear foto y texto sin espacios muertos */
+.vivo-figura-compacta {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.vivo-marco-4x3 {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid #0f0f0f;
+}
+
+.vivo-marco-oscuro {
+  border-color: rgba(244, 243, 239, 0.28);
+}
+
+.vivo-marco-4x3 .archivo-foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Contraste reforzado en la cita final sobre mollo.jpg */
+.vivo-cita-oscura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 15, 15, 0.58);
+  z-index: 1;
+}
+
+.vivo-cita-oscura .cita-contenido {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 767.98px) {
+  .vivo-ficha-strip {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Armá tu lista de temas | Divididos</title>
+  <meta name="description" content="Experiencia interactiva para armar, ordenar y generar tu propia lista de temas de Divididos.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&amp;family=Montserrat:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/lenis@1.1.18/dist/lenis.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/setlist.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado encabezado--solido">
+    <nav class="navbar navbar-expand-md" aria-label="Navegación principal">
+      <div class="container-fluid">
+        <a class="navbar-brand marca" href="index.html">00 / DIVIDIDOS</a>
+        <button class="navbar-toggler boton-menu" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir o cerrar el menú">Menú</button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" id="menuHistoria" type="button" data-bs-toggle="dropdown" aria-expanded="false"><span class="dato">(01)</span> Historia</button>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="menuHistoria">
+                <li><a class="dropdown-item" href="historia/index.html"><span class="dato">001</span> Origen y Sumo</a></li>
+                <li><a class="dropdown-item" href="historia/transformacion.html"><span class="dato">002</span> La transformación</a></li>
+                <li><a class="dropdown-item" href="historia/vivo.html"><span class="dato">003</span> El vivo y Flores</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" id="menuObra" type="button" data-bs-toggle="dropdown" aria-expanded="false"><span class="dato">(02)</span> Obra</button>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="menuObra">
+                <li><a class="dropdown-item" href="obra/index.html"><span class="dato">004</span> Trayectoria discográfica</a></li>
+                <li><a class="dropdown-item" href="obra/ultimo.html"><span class="dato">005</span> Último disco</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="reflexion.html"><span class="dato">(03)</span> Reflexión</a></li>
+            <li class="nav-item"><a class="nav-link" href="participa.html"><span class="dato">(04)</span> Participá</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="setlist.html"><span class="dato">(05)</span> Lista de temas</a></li>
+            <li class="nav-item"><a class="nav-link" href="creditos.html"><span class="dato">(06)</span> Créditos</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="seccion" aria-labelledby="titulo-setlist">
+      <div class="pagina">
+        <!-- Cabecera y reglas visibles -->
+        <div class="row gy-4 align-items-end">
+          <div class="col-lg-7">
+            <p class="dato pt-4">[ 05 / Experiencia interactiva ]</p>
+            <h1 class="ancho afirmacion mt-3" id="titulo-setlist">Armá tu lista de temas</h1>
+            <p class="lectura">La lista de temas de Divididos cambia cada noche. Elegí 10 canciones de su repertorio, definí con cuál abre el show y con cuál cierra, ordená los bloques y generá tu recital ideal.</p>
+          </div>
+          <div class="col-lg-5">
+            <aside class="reglas-caja" aria-label="Modo de uso">
+              <p class="dato reglas-titulo">Modo de uso</p>
+              <ol class="reglas-lista">
+                <li>Filtrá por clima o buscá por nombre para elegir <strong>10 canciones</strong>.</li>
+                <li>Usá <strong>Abrir</strong> (puesto 1), <strong>Cerrar</strong> (puesto 10) o las flechas <strong>↑ ↓</strong> para ordenar los bloques.</li>
+                <li>Confirmá tu lista para recibir el diagnóstico y descargarla como imagen <strong>.JPG</strong>.</li>
+              </ol>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Espacio principal en dos columnas -->
+        <div class="row gy-5 mt-3 align-items-start">
+          <!-- Columna izquierda: Catálogo curado + Filtros + Buscador -->
+          <div class="col-lg-7">
+            <div class="catalogo-panel">
+              <div class="catalogo-controles">
+                <div class="buscador-grupo">
+                  <label class="dato buscador-etiqueta" for="buscadorTemas">Buscar canción en el catálogo (32 temas)</label>
+                  <input
+                    class="form-control buscador-input"
+                    type="search"
+                    id="buscadorTemas"
+                    placeholder="Ej. El 38, Spaghetti, Ala Delta, Arriero..."
+                    autocomplete="off"
+                  >
+                </div>
+
+                <div class="filtros-grupo" role="group" aria-label="Filtrar canciones por clima musical">
+                  <button class="filtro-btn dato activo" type="button" data-clima="Todos">Todos (32)</button>
+                  <button class="filtro-btn dato" type="button" data-clima="Aplanadora y Riff">Aplanadora y Riff</button>
+                  <button class="filtro-btn dato" type="button" data-clima="Folklore y Raíz">Folklore y Raíz</button>
+                  <button class="filtro-btn dato" type="button" data-clima="Ternura y Acústico">Ternura y Acústico</button>
+                  <button class="filtro-btn dato" type="button" data-clima="Cierre y Sumo">Cierre y Sumo</button>
+                </div>
+
+                <div class="acciones-rapidas">
+                  <button class="btn-secundario dato" type="button" id="btnAzar">Armar lista al azar</button>
+                  <button class="btn-secundario dato" type="button" id="btnVaciar">Vaciar hoja</button>
+                </div>
+              </div>
+
+              <p class="dato estado-catalogo" id="estadoCatalogo" aria-live="polite">Mostrando 32 canciones disponibles.</p>
+
+              <!-- Acá se renderizan dinámicamente las tarjetas del catálogo -->
+              <ul class="catalogo-lista" id="listaCatalogo"></ul>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Hoja celeste impresa tipo escenario -->
+          <div class="col-lg-5">
+            <div class="hoja-escenario" aria-label="Lista de temas seleccionada">
+              <div class="hoja-cabecera">
+                <div>
+                  <p class="dato hoja-sello">DIVIDIDOS · LISTA DE ESCENARIO</p>
+                  <h2 class="ancho hoja-titulo">Setlist del show</h2>
+                </div>
+                <span class="dato hoja-contador" id="contadorSeleccion">0 / 10</span>
+              </div>
+
+              <p class="dato hoja-aviso" id="avisoHoja" aria-live="polite">Hacé clic en los temas del catálogo para ir llenando la hoja.</p>
+
+              <!-- Acá se renderizan dinámicamente los puestos 1. a 10. con líneas punteadas -->
+              <ol class="hoja-lista" id="listaSeleccionada"></ol>
+
+              <div class="hoja-pie">
+                <button class="btn-confirmar ancho" type="button" id="btnConfirmar" disabled>Confirmar lista de escenario</button>
+                <button class="btn-descargar dato" type="button" id="btnDescargarJpg" disabled>Descargar lista como .JPG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel dinámico de diagnóstico editorial final -->
+        <section class="diagnostico-panel oculto" id="panelDiagnostico" aria-live="polite" aria-labelledby="titulo-diagnostico">
+          <div class="row gy-4 align-items-center">
+            <div class="col-lg-8">
+              <p class="dato diagnostico-rotulo">[ Lectura editorial del recital ]</p>
+              <h2 class="ancho diagnostico-titulo mt-2" id="titulo-diagnostico">Tu noche en vivo</h2>
+              <div class="diagnostico-cuerpo" id="contenidoDiagnostico"></div>
+            </div>
+            <div class="col-lg-4 d-flex flex-column gap-2 align-items-lg-end">
+              <button class="btn-reiniciar ancho" type="button" id="btnReiniciar">Armar otra lista</button>
+              <button class="btn-descargar-oscuro dato" type="button" id="btnDescargarJpgFinal">Descargar hoja (.JPG)</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina">
+      <div class="row gy-5">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <h2 class="pie-rotulo">Historia y territorio</h2>
+          <ul class="pie-lista">
+            <li><a href="historia/index.html">Origen y Sumo</a></li>
+            <li><a href="historia/transformacion.html">La transformación</a></li>
+            <li><a href="historia/vivo.html">El vivo y Flores</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <h2 class="pie-rotulo">Obra y sonido</h2>
+          <ul class="pie-lista">
+            <li><a href="obra/index.html">Trayectoria discográfica</a></li>
+            <li><a href="obra/ultimo.html">Último disco</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <h2 class="pie-rotulo">Mensaje y cierre</h2>
+          <ul class="pie-lista">
+            <li><a href="reflexion.html">Reflexión y experiencia</a></li>
+            <li><a href="setlist.html">Armá tu lista de temas</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <h2 class="pie-rotulo">Sitio</h2>
+          <ul class="pie-lista">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="participa.html">Contacto</a></li>
+            <li><a href="creditos.html">Créditos</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie-estado dato">
+        <p>Violeta Vallarino, Informática General, UNA 2026</p>
+        <a href="#">Volver arriba</a>
+      </div>
+
+      <div class="pie-gigante-marco">
+        <p class="ancho pie-gigante" aria-hidden="true">Divididos</p>
+      </div>
+
+      <div class="pie-final dato">
+        <p>Universidad Nacional de las Artes</p>
+        <p>© 2026 Violeta Vallarino</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/setlist.js"></script>
+</body>
+</html>
