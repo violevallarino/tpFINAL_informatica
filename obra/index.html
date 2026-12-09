@@ -51,18 +51,12 @@
   </header>
 
   <main id="contenido">
-    <!-- Cabecera editorial -->
+    <!-- Cabecera editorial alineada a la izquierda -->
     <section class="seccion cabecera-obra" aria-labelledby="titulo-pagina">
       <div class="pagina">
-        <div class="row gy-4">
-          <div class="col-md-3">
-            <p class="dato">[ 004 / Obra y sonido ]</p>
-          </div>
-          <div class="col-md-8 offset-md-1">
-            <h1 class="ancho afirmacion" id="titulo-pagina">Trayectoria discográfica</h1>
-            <p class="lectura">De las ochenta y cinco horas de estudio en el debut hasta el trabajo artesanal en Parque Leloir y los registros de estadio, cada disco de Divididos documenta el pulso del trío. Filtrá entre grabaciones de estudio o en vivo, abrí cada tapa y escuchá adelantos de sus canciones.</p>
-          </div>
-        </div>
+        <p class="dato cabecera-obra-rotulo">[ 004 / Obra y sonido ]</p>
+        <h1 class="ancho afirmacion" id="titulo-pagina">Trayectoria discográfica</h1>
+        <p class="lectura">De las ochenta y cinco horas de estudio en el debut hasta el trabajo artesanal en Parque Leloir y los registros de estadio, cada disco de Divididos documenta el pulso del trío. Filtrá entre grabaciones de estudio o en vivo, abrí cada tapa y escuchá adelantos de sus canciones.</p>
       </div>
     </section>
 
@@ -119,11 +113,21 @@
         </p>
       </div>
     </section>
+
+    <!-- Continuidad del recorrido -->
+    <section class="navegacion-capitulo" aria-label="Continuar recorrido">
+      <div class="pagina">
+        <a class="capitulo-enlace" href="ultimo.html">
+          <span class="dato">Siguiente capítulo · 005</span>
+          <span class="ancho capitulo-siguiente">Último disco</span>
+        </a>
+      </div>
+    </section>
   </main>
 
   <!-- Modal editorial de detalle del disco y reproductor de 30 segundos -->
   <div class="modal fade modal-disco" id="modalDetalleDisco" tabindex="-1" aria-labelledby="modalTituloDisco" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-dialog modal-lg modal-fullscreen-sm-down modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content modal-contenido-editorial">
         <div class="modal-header modal-cabecera-editorial">
           <div class="modal-cabecera-textos">
@@ -136,27 +140,29 @@
         <div class="modal-body modal-cuerpo-editorial" data-lenis-prevent>
           <div class="row gy-4">
             <div class="col-12 col-md-4">
-              <figure class="ficha-tapa-marco">
-                <img class="ficha-tapa-img" id="modalTapaDisco" src="" alt="" width="600" height="600">
-              </figure>
-              <dl class="ficha-metadatos dato">
-                <div class="metadato-fila">
-                  <dt>Registro</dt>
-                  <dd id="modalFormatoDetalle">—</dd>
-                </div>
-                <div class="metadato-fila">
-                  <dt>Año</dt>
-                  <dd id="modalAnioDisco">—</dd>
-                </div>
-                <div class="metadato-fila">
-                  <dt>Canciones</dt>
-                  <dd id="modalCantidadDisco">—</dd>
-                </div>
-                <div class="metadato-fila">
-                  <dt>Sello</dt>
-                  <dd id="modalSelloDisco">—</dd>
-                </div>
-              </dl>
+              <div class="ficha-disco-lateral">
+                <figure class="ficha-tapa-marco">
+                  <img class="ficha-tapa-img" id="modalTapaDisco" src="" alt="" width="600" height="600">
+                </figure>
+                <dl class="ficha-metadatos dato">
+                  <div class="metadato-fila">
+                    <dt>Registro</dt>
+                    <dd id="modalFormatoDetalle">—</dd>
+                  </div>
+                  <div class="metadato-fila">
+                    <dt>Año</dt>
+                    <dd id="modalAnioDisco">—</dd>
+                  </div>
+                  <div class="metadato-fila">
+                    <dt>Canciones</dt>
+                    <dd id="modalCantidadDisco">—</dd>
+                  </div>
+                  <div class="metadato-fila">
+                    <dt>Sello</dt>
+                    <dd id="modalSelloDisco">—</dd>
+                  </div>
+                </dl>
+              </div>
             </div>
 
             <div class="col-12 col-md-8">

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Créditos | Divididos</title>
-  <meta name="description" content="Datos académicos, autoría y referencias del proyecto sobre Divididos.">
+  <title>06 / Créditos | Divididos</title>
+  <meta name="description" content="Créditos académicos, fuentes documentales y arquitectura técnica del proyecto editorial sobre Divididos.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +41,8 @@
             </li>
             <li class="nav-item"><a class="nav-link" href="reflexion.html"><span class="dato">(03)</span> Reflexión</a></li>
             <li class="nav-item"><a class="nav-link" href="participa.html"><span class="dato">(04)</span> Participá</a></li>
+            <li class="nav-item"><a class="nav-link" href="setlist.html"><span class="dato">(05)</span> Lista de temas</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="creditos.html"><span class="dato">(06)</span> Créditos</a></li>
           </ul>
         </div>
       </div>
@@ -48,10 +50,186 @@
   </header>
 
   <main id="contenido">
-    <section class="seccion" aria-labelledby="titulo-pagina">
+    <!-- Cabecera editorial -->
+    <section class="creditos-cabecera" aria-labelledby="titulo-creditos">
       <div class="pagina">
-        <p class="dato pt-5">[ Créditos y datos académicos ]</p>
-        <h1 class="ancho afirmacion mt-4" id="titulo-pagina">Créditos</h1>
+        <h1 class="ancho creditos-titulo" id="titulo-creditos">Créditos</h1>
+        <p class="creditos-bajada">Registro académico, fuentes periodísticas y decisiones técnicas que sostienen este recorrido editorial sobre Divididos.</p>
+      </div>
+    </section>
+
+    <!-- Bloque 1: Fondo celeste — Ficha institucional -->
+    <section class="creditos-bloque creditos-bloque--celeste" id="autoria" aria-labelledby="titulo-autoria">
+      <div class="pagina">
+        <div class="row gy-4">
+          <div class="col-12 col-lg-4">
+            <h2 class="ancho creditos-subtitulo revelar" id="titulo-autoria">Ficha institucional</h2>
+            <p class="lectura creditos-nota revelar">Proyecto desarrollado de manera individual como Trabajo Práctico Final para la instancia de examen regular de la cursada 2026.</p>
+          </div>
+
+          <div class="col-12 col-lg-8">
+            <dl class="ficha-lista">
+              <div class="ficha-fila revelar">
+                <dt class="dato ficha-clave">Estudiante</dt>
+                <dd class="ficha-valor">Violeta Vallarino</dd>
+              </div>
+              <div class="ficha-fila revelar">
+                <dt class="dato ficha-clave">Asignatura</dt>
+                <dd class="ficha-valor">Informática General — Ciclo lectivo 2026</dd>
+              </div>
+              <div class="ficha-fila revelar">
+                <dt class="dato ficha-clave">Cátedra</dt>
+                <dd class="ficha-valor">Valeria Drelichman, Pedro Paleo, Leonardo Nadel y Norma Morales</dd>
+              </div>
+              <div class="ficha-fila revelar">
+                <dt class="dato ficha-clave">Institución</dt>
+                <dd class="ficha-valor">Universidad Nacional de las Artes (UNA)</dd>
+              </div>
+              <div class="ficha-fila revelar">
+                <dt class="dato ficha-clave">Proyecto</dt>
+                <dd class="ficha-valor">Divididos — Tres décadas de ruido, oficio y ternura</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque 2: Fondo negro — Archivo y fuentes -->
+    <section class="creditos-bloque creditos-bloque--negro grano" id="fuentes" aria-labelledby="titulo-fuentes">
+      <div class="pagina">
+        <div class="row gy-4">
+          <div class="col-12 col-lg-4">
+            <h2 class="ancho creditos-subtitulo revelar" id="titulo-fuentes">Archivo y fuentes</h2>
+            <p class="lectura creditos-nota revelar">Los textos, citas y reconstrucciones históricas del sitio se apoyan en entrevistas gráficas, registros radiales y archivos especializados del rock argentino.</p>
+          </div>
+
+          <div class="col-12 col-lg-8">
+            <ul class="fuentes-lista">
+              <li class="fuente-item revelar">
+                <div class="fuente-cuerpo">
+                  <h3 class="fuente-medio">La Nación</h3>
+                  <p class="fuente-detalle">Entrevista a Diego Arnedo, «Le entregué mi cuerpo y mi alma al rock».</p>
+                </div>
+                <span class="dato fuente-fecha">Noviembre 2003</span>
+              </li>
+
+              <li class="fuente-item revelar">
+                <div class="fuente-cuerpo">
+                  <h3 class="fuente-medio">Rock es compartir / FM Gamba</h3>
+                  <p class="fuente-detalle">Entrevista radial a Diego Arnedo sobre el oficio, el sonido y la etapa del trío.</p>
+                </div>
+                <span class="dato fuente-fecha">Abril 2019</span>
+              </li>
+
+              <li class="fuente-item revelar">
+                <div class="fuente-cuerpo">
+                  <h3 class="fuente-medio">TusRadios / K2 Radio</h3>
+                  <p class="fuente-detalle">Entrevista a Ricardo Mollo, «Entendí que las canciones ya no me pertenecen».</p>
+                </div>
+                <span class="dato fuente-fecha">Julio 2025</span>
+              </li>
+
+              <li class="fuente-item revelar">
+                <div class="fuente-cuerpo">
+                  <h3 class="fuente-medio">Rolling Stone Argentina</h3>
+                  <p class="fuente-detalle">Nota de tapa y entrevista, «Divididos, hoy el negocio es el odio».</p>
+                </div>
+                <span class="dato fuente-fecha">Marzo 2026</span>
+              </li>
+
+              <li class="fuente-item revelar">
+                <div class="fuente-cuerpo">
+                  <h3 class="fuente-medio">Página/12</h3>
+                  <p class="fuente-detalle">Entrevista y crónica editorial, «Aliados en un viaje / El sueño y su cicatriz».</p>
+                </div>
+                <span class="dato fuente-fecha">Marzo 2026</span>
+              </li>
+
+              <li class="fuente-item revelar">
+                <div class="fuente-cuerpo">
+                  <h3 class="fuente-medio">Caja Negra</h3>
+                  <p class="fuente-detalle">Entrevista audiovisual sobre el ritual presencial y el traslado de El Teatro Flores al Estadio Vélez Sarsfield.</p>
+                </div>
+                <span class="dato fuente-fecha">Archivo vivo</span>
+              </li>
+
+              <li class="fuente-item revelar">
+                <div class="fuente-cuerpo">
+                  <h3 class="fuente-medio">CMTV y La Ruta del Rock</h3>
+                  <p class="fuente-detalle">Cronología biográfica, fichas discográficas oficiales y reseña territorial de los inicios en El Palomar.</p>
+                </div>
+                <span class="dato fuente-fecha">Referencia</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque 3: Fondo blanco — Arquitectura técnica -->
+    <section class="creditos-bloque creditos-bloque--blanco" id="tecnologia" aria-labelledby="titulo-tecnologia">
+      <div class="pagina">
+        <div class="row gy-4">
+          <div class="col-12 col-lg-4">
+            <h2 class="ancho creditos-subtitulo revelar" id="titulo-tecnologia">Stack y servicios</h2>
+            <p class="lectura creditos-nota revelar">Herramientas de desarrollo, librerías de interfaz e integraciones externas empleadas para construir las funcionalidades del sitio.</p>
+          </div>
+
+          <div class="col-12 col-lg-8">
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <article class="tarjeta-tecnica revelar">
+                  <p class="dato tarjeta-etiqueta">Lenguajes base</p>
+                  <h3 class="ancho tarjeta-titulo">HTML5, CSS3 y JS (ES6+)</h3>
+                  <p class="lectura tarjeta-texto">Estructura semántica validada, variables personalizadas en hojas externas y programación modular sin estilos en línea.</p>
+                </article>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <article class="tarjeta-tecnica revelar">
+                  <p class="dato tarjeta-etiqueta">Framework CSS</p>
+                  <h3 class="ancho tarjeta-titulo">Bootstrap 5.3.3</h3>
+                  <p class="lectura tarjeta-texto">Sistema de grilla fluida de doce columnas, navegación colapsable y componentes adaptables desde celular hasta escritorio.</p>
+                </article>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <article class="tarjeta-tecnica revelar">
+                  <p class="dato tarjeta-etiqueta">Movimiento y scroll</p>
+                  <h3 class="ancho tarjeta-titulo">GSAP 3.12.5 + Lenis 1.1.18</h3>
+                  <p class="lectura tarjeta-texto">Coreografías tipográficas, disparadores por desplazamiento con ScrollTrigger y desplazamiento continuo calibrado con respeto a accesibilidad.</p>
+                </article>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <article class="tarjeta-tecnica revelar">
+                  <p class="dato tarjeta-etiqueta">Sistema tipográfico</p>
+                  <h3 class="ancho tarjeta-titulo">Google Fonts</h3>
+                  <p class="lectura tarjeta-texto">Familias variables Archivo para titulares extendidos, Montserrat para lectura prolongada y Source Code Pro para metadatos.</p>
+                </article>
+              </div>
+
+              <div class="col-12">
+                <article class="tarjeta-tecnica tarjeta-tecnica--destacada revelar">
+                  <p class="dato tarjeta-etiqueta">API pública y servicios externos</p>
+                  <h3 class="ancho tarjeta-titulo">iTunes Search API y FormSubmit</h3>
+                  <p class="lectura tarjeta-texto">Consulta asíncrona en formato JSON a la API pública de Apple para recuperar tapas, fechas y adelantos sonoros de treinta segundos, junto con FormSubmit para el envío real del formulario de participación.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Continuidad de cierre hacia el inicio -->
+    <section class="navegacion-capitulo" aria-label="Regresar al inicio del recorrido">
+      <div class="pagina">
+        <a class="capitulo-enlace" href="index.html">
+          <span class="dato">Fin del recorrido · Volver a empezar</span>
+          <span class="ancho capitulo-siguiente">00 / Inicio</span>
+        </a>
       </div>
     </section>
   </main>
@@ -78,6 +256,7 @@
           <h2 class="pie-rotulo">Mensaje y cierre</h2>
           <ul class="pie-lista">
             <li><a href="reflexion.html">Reflexión y experiencia</a></li>
+            <li><a href="setlist.html">Armá tu lista de temas</a></li>
           </ul>
         </div>
         <div class="col-12 col-sm-6 col-lg-3">
@@ -111,5 +290,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/creditos.js"></script>
 </body>
 </html>

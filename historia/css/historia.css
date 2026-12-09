@@ -427,3 +427,14 @@
     grid-template-columns: 1fr;
   }
 }
+/* Ítem activo del submenú: texto blanco y número celeste sobre fondo negro */
+.encabezado .dropdown-item.active,
+.encabezado .dropdown-item:active {
+  background-color: var(--tinta);
+  color: var(--fondo);
+}
+
+.encabezado .dropdown-item.active .dato,
+.encabezado .dropdown-item:active .dato {
+  color: var(--acento);
+}

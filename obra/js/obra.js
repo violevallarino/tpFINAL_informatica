@@ -273,6 +273,38 @@ function normalizarTexto(texto) {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
+function esSingleOEP(tituloNormalizado, cantidadTemas) {
+  // 1. Etiquetas habituales de sencillos en Apple / iTunes
+  if (
+    tituloNormalizado.includes("- single") ||
+    tituloNormalizado.includes("- ep") ||
+    tituloNormalizado.endsWith(" single")
+  ) {
+    return true;
+  }
+
+  // 2. Los discos de estudio y en vivo de Divididos tienen al menos 10 temas;
+  // cualquier lanzamiento de 1 a 3 temas es un sencillo
+  if (typeof cantidadTemas === "number" && cantidadTemas > 0 && cantidadTemas < 4) {
+    return true;
+  }
+
+  // 3. Respaldo explícito de títulos de sencillos
+  const singlesExcluidos = [
+    "living de trincheras",
+    "caballos de la noche (la foca)",
+    "mundo ganado",
+    "16/2/19 flores (en vivo)",
+    "nada tengo",
+    "cabalgata deportiva",
+    "aburridos peligrosos",
+    "insomnio (pandemico con celulares)",
+    "san saltarin"
+  ];
+
+  return singlesExcluidos.includes(tituloNormalizado);
+}
+
 function clasificarFormatoGrabacion(titulo) {
   const limpio = normalizarTexto(titulo);
   const palabrasEnVivo = [
@@ -326,7 +358,15 @@ function procesarAlbumesJson(resultadosCrudos) {
       continue;
     }
 
-    const claveTitulo = normalizarTexto(item.collectionName.trim());
+    const tituloLimpio = item.collectionName.trim();
+    const claveTitulo = normalizarTexto(tituloLimpio);
+
+    // Descartamos singles y EPs
+    if (esSingleOEP(claveTitulo, item.trackCount)) {
+      continue;
+    }
+
+    // Descartamos duplicados
     if (titulosVistos.includes(claveTitulo)) {
       continue;
     }
@@ -339,8 +379,6 @@ function procesarAlbumesJson(resultadosCrudos) {
     const tapaAltaCalidad = item.artworkUrl100
       ? item.artworkUrl100.replace("100x100bb", "600x600bb")
       : TAPA_RESPALDO_SVG;
-
-    const tituloLimpio = item.collectionName.trim();
 
     albumesProcesados.push({
       collectionId: item.collectionId,
@@ -387,7 +425,7 @@ async function cargarDiscografia() {
     estadoApi.innerText =
       "Archivo conectado en vivo con iTunes Search API (" +
       discografiaCompleta.length +
-      " discos catalogados).";
+      " álbumes catalogados).";
   } catch (error) {
     discografiaCompleta = DISCOS_RESPALDO.slice();
     usandoRespaldoLocal = true;
