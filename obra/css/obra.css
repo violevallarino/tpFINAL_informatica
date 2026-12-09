@@ -1,0 +1,486 @@
+/* ==========================================================
+   Divididos | obra/css/obra.css
+   Estilos dedicados para 004 / Trayectoria discográfica
+   ========================================================== */
+
+.oculto {
+  display: none;
+}
+
+/* ---------- 1. Cabecera de sección ---------- */
+.cabecera-obra {
+  padding-top: calc(var(--alto-encabezado) + clamp(3rem, 7vw, 5.5rem));
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.seccion-catalogo {
+  padding-bottom: var(--aire);
+}
+
+/* ---------- 2. Controles de búsqueda, formato y orden ---------- */
+.controles-discografia {
+  padding: 1.5rem 0;
+  border-top: 2px solid var(--tinta);
+  border-bottom: 1px solid var(--filete);
+}
+
+.etiqueta-control {
+  display: block;
+  margin-bottom: 0.45rem;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+
+.campo-busqueda {
+  border: 1px solid var(--tinta);
+  border-radius: 0;
+  background-color: #ffffff;
+  color: var(--tinta);
+  font-family: var(--fuente-texto);
+  font-size: 0.95rem;
+  padding: 0.65rem 0.95rem;
+}
+
+.campo-busqueda:focus {
+  border-color: var(--tinta);
+  background-color: #ffffff;
+  color: var(--tinta);
+  box-shadow: 0 0 0 3px rgba(101, 166, 191, 0.45);
+}
+
+.barra-acciones-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.grupo-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filtro-formato,
+.boton-orden {
+  border: 1px solid var(--tinta);
+  background-color: transparent;
+  color: var(--tinta);
+  padding: 0.5rem 0.95rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.filtro-formato:hover,
+.filtro-formato:focus-visible,
+.boton-orden:hover,
+.boton-orden:focus-visible {
+  background-color: rgba(101, 166, 191, 0.28);
+}
+
+.filtro-formato.activo {
+  background-color: var(--tinta);
+  color: var(--fondo);
+}
+
+.boton-orden {
+  background-color: #ffffff;
+}
+
+/* ---------- 3. Estado de API e indicador de carga ---------- */
+.estado-api {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--filete);
+  background-color: rgba(255, 255, 255, 0.75);
+  color: var(--tinta);
+}
+
+.estado-api.estado--aviso {
+  border-left-color: var(--tinta);
+  background-color: rgba(101, 166, 191, 0.24);
+}
+
+.indicador-carga {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2.5rem 0;
+}
+
+.indicador-carga.oculto {
+  display: none;
+}
+
+.punto-carga {
+  width: 0.85rem;
+  height: 0.85rem;
+  background-color: var(--acento);
+  border: 1px solid var(--tinta);
+  animation: pulsoCarga 1s infinite alternate;
+}
+
+@keyframes pulsoCarga {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- 4. Grilla editorial de álbumes ---------- */
+.grilla-discos {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 1.75rem;
+}
+
+.tarjeta-disco {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--filete);
+  background-color: #ffffff;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.tarjeta-disco:hover {
+  border-color: var(--tinta);
+  transform: translateY(-3px);
+}
+
+.tarjeta-tapa-marco {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--tinta);
+  border-bottom: 1px solid var(--filete);
+}
+
+.tarjeta-tapa-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.tarjeta-disco:hover .tarjeta-tapa-img {
+  transform: scale(1.03);
+}
+
+.tarjeta-anio-sello {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  background-color: var(--tinta);
+  color: var(--fondo);
+  font-size: 0.78rem;
+}
+
+.tarjeta-cuerpo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+  padding: 1.25rem;
+  gap: 1rem;
+}
+
+.tarjeta-formato {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--filete);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+
+.tarjeta-formato--vivo {
+  background-color: rgba(101, 166, 191, 0.25);
+  border-color: var(--tinta);
+}
+
+.tarjeta-titulo {
+  margin: 0.55rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.18;
+  font-stretch: 105%;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+
+.tarjeta-meta {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: rgba(20, 20, 20, 0.75);
+}
+
+.boton-detalle-disco {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--tinta);
+  background-color: var(--tinta);
+  color: var(--fondo);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.boton-detalle-disco:hover,
+.boton-detalle-disco:focus-visible {
+  background-color: var(--acento);
+  color: var(--tinta);
+}
+
+.nota-fuente {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--filete);
+  color: var(--filete);
+  font-size: 0.8rem;
+}
+
+/* ---------- 5. Modal editorial de detalle y tracklist ---------- */
+.modal-contenido-editorial {
+  border: 2px solid var(--tinta);
+  border-radius: 0;
+  background-color: var(--fondo);
+  color: var(--tinta);
+}
+
+.modal-cabecera-editorial {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--filete);
+}
+
+.modal-cabecera-textos {
+  min-width: 0;
+}
+
+.modal-formato-dato {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--filete);
+  margin-bottom: 0.25rem;
+}
+
+.modal-titulo-disco {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  line-height: 1.2;
+  font-stretch: 105%;
+  text-transform: uppercase;
+  word-break: break-word;
+}
+
+.boton-cerrar-modal {
+  border: 1px solid var(--tinta);
+  background-color: transparent;
+  color: var(--tinta);
+  padding: 0.35rem 0.7rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.boton-cerrar-modal:hover,
+.boton-cerrar-modal:focus-visible {
+  background-color: var(--tinta);
+  color: var(--fondo);
+}
+
+.modal-cuerpo-editorial {
+  padding: 1.5rem;
+}
+
+.ficha-tapa-marco {
+  margin: 0 0 1rem;
+  border: 1px solid var(--tinta);
+  background-color: var(--tinta);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.ficha-tapa-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ficha-metadatos {
+  margin: 0;
+  border-top: 1px solid var(--filete);
+}
+
+.metadato-fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--filete);
+  font-size: 0.8rem;
+}
+
+.metadato-fila dt {
+  font-weight: 500;
+  color: var(--filete);
+  text-transform: uppercase;
+}
+
+.metadato-fila dd {
+  margin: 0;
+  text-align: right;
+}
+
+.cabecera-tracklist {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--tinta);
+}
+
+.titulo-tracklist {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.estado-reproductor {
+  padding: 0.2rem 0.6rem;
+  background-color: #ffffff;
+  border: 1px solid var(--filete);
+  font-size: 0.75rem;
+}
+
+.estado-reproductor.sonando {
+  background-color: var(--acento);
+  border-color: var(--tinta);
+  color: var(--tinta);
+}
+
+.estado-modal {
+  margin-top: 0.85rem;
+  font-size: 0.82rem;
+  color: var(--filete);
+}
+
+.lista-canciones {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.cancion-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid rgba(81, 121, 154, 0.35);
+  transition: background-color 0.2s ease;
+}
+
+.cancion-fila.activa {
+  background-color: rgba(101, 166, 191, 0.25);
+}
+
+.cancion-info {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.cancion-numero {
+  color: var(--filete);
+  min-width: 1.75rem;
+  font-size: 0.82rem;
+}
+
+.cancion-titulo {
+  font-weight: 500;
+  font-size: 0.94rem;
+  word-break: break-word;
+}
+
+.cancion-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.cancion-duracion {
+  font-size: 0.78rem;
+  color: var(--filete);
+}
+
+.boton-audio {
+  border: 1px solid var(--tinta);
+  background-color: #ffffff;
+  color: var(--tinta);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.boton-audio:hover:not(:disabled),
+.boton-audio:focus-visible:not(:disabled) {
+  background-color: var(--tinta);
+  color: var(--fondo);
+}
+
+.boton-audio.reproduciendo {
+  background-color: var(--tinta);
+  color: var(--acento);
+}
+
+.boton-audio:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* ---------- 6. Responsive ---------- */
+@media (max-width: 991.98px) {
+  .grilla-discos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .grilla-discos {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-cabecera-editorial,
+  .modal-cuerpo-editorial {
+    padding: 1.1rem;
+  }
+
+  .cancion-fila {
+    flex-wrap: wrap;
+  }
+
+  .cancion-acciones {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
