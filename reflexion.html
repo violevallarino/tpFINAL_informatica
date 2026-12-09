@@ -3,22 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reflexión y experiencia | Divididos</title>
-  <meta name="description" content="Cierre editorial y experiencia interactiva sobre el mensaje de alegría, oficio y ternura en la obra de Divididos.">
+  <title>Reflexión | Divididos</title>
+  <meta name="description" content="Reflexión personal sobre el recorrido, la unión y la herencia musical de Divididos.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&amp;family=Montserrat:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&amp;family=Montserrat:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://unpkg.com/lenis@1.1.18/dist/lenis.css" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
-  <!-- Acá después vinculamos css/reflexion.css cuando armemos el juego -->
+  <link rel="stylesheet" href="css/reflexion.css">
 </head>
 <body>
   <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
 
-  <header class="encabezado encabezado--solido">
+  <!-- Barra superior de progreso de lectura -->
+  <div class="rfl-progreso" aria-hidden="true">
+    <span class="rfl-progreso-barra"></span>
+  </div>
+
+  <header class="encabezado">
     <nav class="navbar navbar-expand-md" aria-label="Navegación principal">
       <div class="container-fluid">
         <a class="navbar-brand marca" href="index.html">00 / DIVIDIDOS</a>
@@ -42,6 +47,8 @@
             </li>
             <li class="nav-item"><a class="nav-link active" aria-current="page" href="reflexion.html"><span class="dato">(03)</span> Reflexión</a></li>
             <li class="nav-item"><a class="nav-link" href="participa.html"><span class="dato">(04)</span> Participá</a></li>
+            <li class="nav-item"><a class="nav-link" href="setlist.html"><span class="dato">(05)</span> Lista de temas</a></li>
+            <li class="nav-item"><a class="nav-link" href="creditos.html"><span class="dato">(06)</span> Créditos</a></li>
           </ul>
         </div>
       </div>
@@ -49,44 +56,105 @@
   </header>
 
   <main id="contenido">
+    <!-- Cabecera editorial con fotografía de fondo de la banda -->
+    <section class="rfl-cabecera grano" aria-labelledby="titulo-reflexion">
+      <img class="rfl-cabecera-foto" src="img/reflexion-banda.jpg" alt="Divididos en escena durante un recital en vivo" width="1600" height="1000">
+      <div class="rfl-cabecera-contenido pagina">
+        <h1 class="ancho rfl-titulo" id="titulo-reflexion">Reflexión</h1>
+        <span class="rfl-filete rfl-filete--entrada" aria-hidden="true"></span>
+      </div>
+    </section>
 
-    <!-- Cabecera interna -->
-    <section class="seccion" aria-labelledby="titulo-reflexion">
+    <!-- Tramo 1: Papel claro — Dos párrafos lado a lado -->
+    <section class="rfl-tramo rfl-tramo--papel" aria-label="Primera parte del relato">
       <div class="pagina">
-        <p class="dato pt-5">[ 006 / Mensaje y cierre ]</p>
-        <h1 class="ancho afirmacion mt-4 revelar" id="titulo-reflexion">La alegría y la ternura como respuesta.</h1>
-        <div class="row gy-4 mt-4">
-          <div class="col-md-3">
-            <p class="dato revelar">[ 01 ] Síntesis</p>
+        <div class="row gy-4 gx-lg-5 align-items-start">
+          <div class="col-12 col-lg-6">
+            <p class="lectura rfl-parrafo rfl-texto-entrada rfl-pincel">Lo primero que se me presenta al momento de escribir este texto es <strong class="rfl-enfasis">agradecerle a Luca Prodan</strong>, ese italiano delirante que llegó a la Argentina y eligió compartir su cabeza enroscada (tal vez enquilombada le calce mejor) y todo lo que él supo amar. No pienso que haya sido fácil seguirle el ritmo. No cualquiera sabe <strong class="rfl-enfasis-grande">“hacer música con el cuerpo, no con el instrumento”</strong>, pero es claro que uno de sus logros fue hacerse entender. Así consiguió ese <strong class="rfl-enfasis">“despertar”</strong> que esperaba generar en la música de nuestro país, algo que le tengo que agradecer inmensamente.</p>
           </div>
-          <div class="col-md-8 offset-md-1">
-            <p class="lectura revelar">Después de recorrer más de treinta años de historia, discos y escenarios, el mensaje de Divididos se condensa en una postura frente al tiempo: sostener el encuentro colectivo, el humor y la sensibilidad en medio del ruido.</p>
+
+          <div class="col-12 col-lg-6">
+            <p class="lectura rfl-parrafo rfl-texto-entrada rfl-pincel"><strong class="rfl-enfasis-grande">Divididos es una banda personal que, paradójicamente, se centra en la unión.</strong> Son lo que son por los momentos compartidos, por los amigos, las penas, los amores, las adicciones, el filosofar y el disfrute. Hoy nos invitan a <strong class="rfl-enfasis">divertirnos creando</strong>, a replantearnos las formas automáticas y a vivir el proceso. Divididos reivindica <strong class="rfl-enfasis-grande">la ternura diaria, la sonrisa y la caricia desde las almas.</strong></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Sección preparada para la experiencia interactiva / juego -->
-    <section class="seccion cita grano" aria-labelledby="titulo-experiencia">
+    <!-- Tramo 2: Negro tinta con foto de fondo — Cita de Ricardo Mollo + párrafo colectivo -->
+    <section class="cita rfl-cita grano" aria-label="Cita de Ricardo Mollo y forma de producir">
+      <img class="rfl-cita-foto" src="img/reflexion-mollo.jpg" alt="Ricardo Mollo tocando la guitarra eléctrica en vivo" width="1600" height="1000">
+      <div class="pagina rfl-cita-contenido">
+        <blockquote class="sin-margen">
+          <p class="ancho cita-texto">“La conciencia es lo que te da la apertura y te permite primero conocerte a vos, que es lo más importante. Y a partir de ahí al resto. Para mí lo más importante es tener conciencia.”</p>
+          <footer class="dato rfl-cita-autor rfl-texto-entrada">(Ricardo Mollo, en entrevista con Rolling Stone)</footer>
+        </blockquote>
+
+        <span class="rfl-filete rfl-filete--acento rfl-filete--scroll" aria-hidden="true"></span>
+
+        <p class="lectura rfl-parrafo rfl-parrafo--claro rfl-parrafo--cita-bajada rfl-texto-entrada rfl-pincel">Su forma de producir se basa en <strong class="rfl-enfasis-claro">la confianza y el amor</strong>, en reconocer al otro y escucharlo hasta que su sonido te interpele para llegar juntos a un disco. <strong class="rfl-enfasis-claro">El camino es colectivo y la obra de la banda lo representa.</strong></p>
+      </div>
+    </section>
+
+    <!-- Tramo 3: Celeste suave — Subtítulo y dos párrafos lado a lado -->
+    <section class="rfl-tramo rfl-tramo--celeste" aria-label="Segunda parte del relato">
       <div class="pagina">
-        <p class="dato">[ 02 ] Experiencia interactiva</p>
-        <h2 class="ancho titulo-medio mt-3" id="titulo-experiencia">Explorá el universo poético y sonoro</h2>
-        <p class="lectura mt-3">Espacio reservado para la experiencia interactiva desarrollada en JavaScript.</p>
-        <div id="contenedor-experiencia" class="mt-4">
-          <!-- Acá se renderizará dinámicamente la experiencia interactiva -->
+        <h2 class="ancho rfl-subtitulo rfl-texto-entrada rfl-pincel">El amor se hereda y es de lo más lindo que pude haber aprendido.</h2>
+
+        <span class="rfl-filete rfl-filete--celeste rfl-filete--scroll" aria-hidden="true"></span>
+
+        <div class="row gy-4 gx-lg-5 align-items-start">
+          <div class="col-12 col-lg-6">
+            <p class="lectura rfl-parrafo rfl-texto-entrada rfl-pincel">La banda de mis papás también es Divididos (en realidad es la mía gracias a ellos), su canción es <strong class="rfl-enfasis"><em>Cielito lindo</em></strong>. Desde siempre estuvo el <strong class="rfl-enfasis-grande">rock nacional en casa</strong>, es casi lo único que sonaba, o por lo menos de lo que yo me acuerde; cuando me regalaron mi primer MP3 me ayudaron a descargar canciones de Los Piojos, Charly, Divididos, Fito, me ponía los auriculares y <strong class="rfl-enfasis">escuchaba lo mismo que sonaba en la cocina.</strong></p>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <p class="lectura rfl-parrafo rfl-texto-entrada rfl-pincel">Mi primer recital de Divididos fue con <strong class="rfl-enfasis">mi abuelo, mi tío y papá</strong>, no me lo olvido más, fue en el <strong class="rfl-enfasis">Luna Park en el 2022</strong> y fuimos a platea; se escuchaba medio raro desde arriba, pero te <strong class="rfl-enfasis-grande">“volaban la peluca” de verdad</strong>, como me habían contado. Quedé flechada. Para mis quince me regalaron un tocadiscos con <strong class="rfl-enfasis"><em>Acariciando lo áspero</em></strong>, y el Laucha me dio dos entradas para la vuelta de la aplanadora a <strong class="rfl-enfasis">Vélez</strong>. Fuimos con Jua. A las cinco de la tarde estábamos sentadas al lado de la valla esperando para quedar bien adelante, del lado de Mollo. <strong class="rfl-enfasis-grande">Fue el recital en el que más me aplastaron y el que más disfruté en mi vida.</strong></p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Cierre hacia Participá -->
-    <section class="seccion" aria-labelledby="titulo-siguiente">
+    <!-- Tramo 4: Negro tinta — Cierre del relato y 3 fotos personales en horizontal -->
+    <section class="rfl-tramo rfl-tramo--negro grano" aria-label="Cierre del relato y archivo personal">
       <div class="pagina">
-        <p class="dato revelar">[ 03 ] Continuar recorrido</p>
-        <h2 class="ancho pregunta revelar" id="titulo-siguiente">Ahora te toca a vos: ¿qué te dejó la banda?</h2>
-        <a class="ancho cierre-enlace revelar" href="participa.html">Ir a Participá</a>
+        <p class="ancho rfl-frase-cierre rfl-texto-entrada rfl-pincel">Hoy puedo decir que Divididos es la banda de mi vida.</p>
+
+        <span class="rfl-filete rfl-filete--acento rfl-filete--scroll" aria-hidden="true"></span>
+
+        <p class="lectura rfl-parrafo rfl-parrafo--claro rfl-parrafo--cierre rfl-texto-entrada rfl-pincel">El power trío no nos deja olvidarnos de <strong class="rfl-enfasis-claro">reconocer a quien tenemos al lado</strong>, todo el tiempo, todos los días. Así que voy a tomar el ejemplo de Ricardo y sus <strong class="rfl-enfasis-claro-grande">“¡Gracias!”</strong> desde el escenario para <strong class="rfl-enfasis-claro">agradecerle a mi familia rockera por Divididos, y a Divididos por mi familia rockera.</strong></p>
+
+        <!-- 3 fotos de archivo personal puestas en horizontal -->
+        <div class="row g-3 g-md-4 rfl-galeria-personal">
+          <div class="col-4">
+            <figure class="sin-margen rfl-foto-marco rfl-foto-revelar">
+              <img class="rfl-foto-personal" src="img/reflexion-archivo-1.jpg" alt="Fotografía de archivo personal vinculada a Divididos" width="800" height="600">
+            </figure>
+          </div>
+
+          <div class="col-4">
+            <figure class="sin-margen rfl-foto-marco rfl-foto-revelar">
+              <img class="rfl-foto-personal" src="img/reflexion-archivo-2.jpg" alt="Fotografía de archivo personal de discos y recitales de Divididos" width="800" height="600">
+            </figure>
+          </div>
+
+          <div class="col-4">
+            <figure class="sin-margen rfl-foto-marco rfl-foto-revelar">
+              <img class="rfl-foto-personal" src="img/reflexion-archivo-3.jpg" alt="Fotografía de archivo personal en el recital de Divididos" width="800" height="600">
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- Continuidad del recorrido hacia Participá -->
+    <section class="navegacion-capitulo" aria-label="Continuar recorrido">
+      <div class="pagina">
+        <a class="capitulo-enlace" href="participa.html">
+          <span class="dato">Siguiente sección · 04 · Ahora te toca a vos: ¿qué te dejó la banda?</span>
+          <span class="ancho capitulo-siguiente">Ir a Participá</span>
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer class="pie">
@@ -111,6 +179,7 @@
           <h2 class="pie-rotulo">Mensaje y cierre</h2>
           <ul class="pie-lista">
             <li><a href="reflexion.html">Reflexión y experiencia</a></li>
+            <li><a href="setlist.html">Armá tu lista de temas</a></li>
           </ul>
         </div>
         <div class="col-12 col-sm-6 col-lg-3">
@@ -144,6 +213,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="js/main.js"></script>
-  <!-- Acá después vinculamos js/reflexion.js cuando armemos el juego -->
+  <script src="js/reflexion.js"></script>
 </body>
 </html>

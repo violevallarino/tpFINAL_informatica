@@ -1460,3 +1460,292 @@ a {
   background-color: #cce3ec;
   color: #0f0f0f;
 }
+
+
+/* ==========================================================
+   Divididos | css/reflexion.css
+   Estilos dedicados para reflexion.html (Enfoque Mobile-First)
+   ========================================================== */
+
+/* ---------- 1. Barra superior de progreso de lectura ---------- */
+.rfl-progreso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1200;
+  pointer-events: none;
+  background-color: transparent;
+}
+
+.rfl-progreso-barra {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--acento);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* ---------- 2. Cabecera editorial con foto de fondo de la banda ---------- */
+.rfl-cabecera {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 56vh;
+  overflow: hidden;
+  background-color: #0f0f0f;
+  color: #f4f3ef;
+}
+
+.rfl-cabecera-foto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+}
+
+.rfl-cabecera-contenido {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-top: calc(var(--alto-encabezado) + clamp(3rem, 8vw, 6rem));
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.rfl-titulo {
+  margin: 0;
+  font-size: clamp(2.5rem, 11vw, 5.8rem);
+  text-transform: uppercase;
+  color: #f4f3ef;
+}
+
+.rfl-filete {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  background-color: var(--acento);
+  transform-origin: left center;
+}
+
+/* ---------- 3. Tramos narrativos y climas visuales ---------- */
+.rfl-tramo {
+  position: relative;
+  padding-top: clamp(3.5rem, 8vw, 6.5rem);
+  padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.rfl-tramo--papel {
+  background-color: #f4f3ef;
+  color: #0f0f0f;
+}
+
+.rfl-tramo--celeste {
+  background-color: #cce3ec;
+  color: #0f0f0f;
+}
+
+.rfl-tramo--negro {
+  background-color: #0f0f0f;
+  color: #f4f3ef;
+}
+
+/* ---------- 4. Tipografía editorial y resaltados ---------- */
+.rfl-parrafo {
+  max-width: 100%;
+  margin: 0;
+  font-size: clamp(1.02rem, 2.7vw, 1.14rem);
+  font-weight: 400;
+  line-height: 1.82;
+  color: #0f0f0f;
+}
+
+.rfl-parrafo em {
+  font-style: italic;
+  padding-right: 0.14em;
+}
+
+.rfl-enfasis {
+  font-weight: 600;
+  color: #0f0f0f;
+}
+
+.rfl-enfasis-grande {
+  font-weight: 700;
+  font-size: 1.12em;
+  line-height: 1.5;
+  color: #0f0f0f;
+}
+
+.rfl-parrafo--claro {
+  color: #f4f3ef;
+}
+
+.rfl-enfasis-claro {
+  font-weight: 600;
+  color: #cce3ec;
+}
+
+.rfl-enfasis-claro-grande {
+  font-weight: 700;
+  font-size: 1.14em;
+  color: #65a6bf;
+}
+
+/* Subtítulo de la sección celeste */
+.rfl-subtitulo {
+  max-width: 52rem;
+  margin: 0;
+  font-size: clamp(1.45rem, 4.2vw, 2.45rem);
+  line-height: 1.14;
+  color: #0f0f0f;
+}
+
+.rfl-filete--celeste {
+  margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
+  margin-bottom: clamp(2rem, 4.5vw, 3rem);
+  background-color: rgba(15, 15, 15, 0.35);
+}
+
+.rfl-filete--acento {
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  background-color: var(--acento);
+}
+
+/* ---------- 5. Efecto pincel en palabras y letras ---------- */
+.rfl-palabra {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.rfl-letra {
+  display: inline-block;
+  will-change: transform;
+}
+
+em .rfl-palabra,
+em .rfl-letra {
+  padding-right: 0.08em;
+  margin-right: -0.08em;
+}
+
+/* ---------- 6. Cita de Ricardo Mollo + párrafo colectivo sobre fondo ---------- */
+.rfl-cita {
+  position: relative;
+  margin-top: 0;
+  overflow: hidden;
+  background-color: #0f0f0f;
+  color: #f4f3ef;
+}
+
+.rfl-cita-foto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+}
+
+.rfl-cita-contenido {
+  position: relative;
+  z-index: 1;
+}
+
+.rfl-cita .cita-texto {
+  max-width: 62rem;
+  margin-top: 0;
+  font-size: clamp(1.42rem, 4.3vw, 3.1rem);
+  line-height: 1.12;
+}
+
+.rfl-cita-autor {
+  margin-top: clamp(1.25rem, 3vw, 1.85rem);
+  color: var(--acento);
+  font-size: clamp(0.8rem, 2.1vw, 0.9rem);
+}
+
+.rfl-parrafo--cita-bajada {
+  max-width: 64rem;
+  font-size: clamp(1.12rem, 2.2vw, 1.32rem);
+  line-height: 1.75;
+}
+
+/* ---------- 7. Frase protagonista y 3 fotos personales en horizontal ---------- */
+.rfl-frase-cierre {
+  max-width: 56rem;
+  margin: 0;
+  font-size: clamp(1.75rem, 5.2vw, 3.45rem);
+  line-height: 1.08;
+  color: #cce3ec;
+}
+
+.rfl-parrafo--cierre {
+  max-width: 64rem;
+  font-size: clamp(1.12rem, 2.2vw, 1.32rem);
+  line-height: 1.75;
+}
+
+.rfl-galeria-personal {
+  max-width: 74rem;
+  margin: clamp(2.5rem, 5.5vw, 4rem) auto 0;
+}
+
+.rfl-foto-marco {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(101, 166, 191, 0.45);
+  background-color: #161616;
+}
+
+.rfl-foto-personal {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.rfl-foto-marco:hover .rfl-foto-personal {
+  transform: scale(1.04);
+}
+
+/* ---------- 8. Selección de texto en bloque celeste ---------- */
+.rfl-tramo--celeste ::selection {
+  background-color: #65a6bf;
+  color: #0f0f0f;
+}
+
+.rfl-tramo--celeste ::-moz-selection {
+  background-color: #65a6bf;
+  color: #0f0f0f;
+}
+
+/* ---------- 9. Escala progresiva: Tablets chicas (>= 576px) ---------- */
+@media (min-width: 576px) {
+  .rfl-cabecera {
+    min-height: 62vh;
+  }
+}
+
+/* ---------- 10. Escala progresiva: Tablets (>= 768px) ---------- */
+@media (min-width: 768px) {
+  .rfl-cabecera {
+    min-height: 68vh;
+  }
+}
+
+/* ---------- 11. Escala progresiva: Escritorio (>= 992px) ---------- */
+@media (min-width: 992px) {
+  .rfl-cabecera {
+    min-height: 72vh;
+  }
+}
