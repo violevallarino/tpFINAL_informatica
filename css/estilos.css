@@ -1,7 +1,6 @@
 /* ==========================================================
-   Divididos | estilos.css
-   Hoja propia. Se carga después de Bootstrap y de Lenis
-   (ambos están en css/librerias/).
+   Divididos | css/estilos.css
+   Hoja principal del sitio. Se carga después de Bootstrap y Lenis.
    ========================================================== */
 
 /* ---------- 1. Variables ---------- */
@@ -67,8 +66,11 @@ a {
   margin: 0;
 }
 
+.oculto {
+  display: none;
+}
+
 /* ---------- 3. Tipografía ---------- */
-/* Archivo en su ancho máximo: extendida y de esquinas rectas */
 .ancho {
   font-family: var(--fuente-ancha);
   font-stretch: 125%;
@@ -95,9 +97,10 @@ a {
 }
 
 .lectura {
-  max-width: 38rem;
+  max-width: 48rem;
   margin: 0;
-  font-size: 1.0625rem;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  line-height: 1.65;
 }
 
 /* ---------- 4. Encabezado ---------- */
@@ -112,7 +115,6 @@ a {
   transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
 }
 
-/* Cuando se sale de la portada, el encabezado pasa a fondo claro */
 .encabezado.encabezado--solido {
   background-color: var(--fondo);
   color: var(--tinta);
@@ -171,7 +173,6 @@ a {
   }
 }
 
-/* En celular el menú abierto es un panel claro, siempre legible */
 @media (max-width: 767.98px) {
   .encabezado .navbar-collapse {
     margin: 0 calc(var(--margen) * -1);
@@ -196,7 +197,6 @@ a {
   }
 }
 
-/* Menús desplegables (Historia y Obra) */
 .encabezado .dropdown-menu {
   --bs-dropdown-link-hover-bg: var(--tinta);
   --bs-dropdown-link-hover-color: var(--fondo);
@@ -216,7 +216,9 @@ a {
 }
 
 .encabezado .dropdown-item:hover,
-.encabezado .dropdown-item:focus-visible {
+.encabezado .dropdown-item:focus-visible,
+.encabezado .dropdown-item.active,
+.encabezado .dropdown-item:active {
   background-color: var(--tinta);
   color: var(--fondo);
 }
@@ -227,7 +229,9 @@ a {
 }
 
 .encabezado .dropdown-item:hover .dato,
-.encabezado .dropdown-item:focus-visible .dato {
+.encabezado .dropdown-item:focus-visible .dato,
+.encabezado .dropdown-item.active .dato,
+.encabezado .dropdown-item:active .dato {
   color: var(--acento);
 }
 
@@ -261,8 +265,6 @@ a {
   padding-bottom: 2rem;
 }
 
-/* El tamaño final lo calcula main.js para que ocupe todo el ancho.
-   Este valor es el de respaldo si el script no corre. */
 .hero-titulo {
   position: relative;
   display: flex;
@@ -278,7 +280,6 @@ a {
   display: inline-block;
 }
 
-/* No ocupa lugar; marca justo el punto donde se unen las dos mitades */
 .hero-corte {
   position: relative;
   flex: 0 0 0;
@@ -305,7 +306,6 @@ a {
   margin: 0;
 }
 
-/* En celular la palabra se apila en dos renglones y queda más grande */
 @media (max-width: 767.98px) {
   .hero-titulo {
     flex-direction: column;
@@ -322,7 +322,6 @@ a {
   }
 }
 
-/* Grano de película, fijo y sutil */
 .grano::after {
   content: "";
   position: absolute;
@@ -368,7 +367,7 @@ a {
   padding-bottom: 1rem;
 }
 
-/* ---------- 8. Índice numerado ---------- */
+/* ---------- 8. Índice de secciones (Inicio) ---------- */
 .indice {
   margin: 4rem 0 0;
   padding: 0;
@@ -382,9 +381,9 @@ a {
 
 .fila {
   display: grid;
-  grid-template-columns: 3.5rem 1fr;
+  grid-template-columns: 1fr;
   align-items: baseline;
-  gap: 0.25rem 1rem;
+  gap: 0.35rem 1rem;
   padding: 1.6rem var(--margen);
   text-decoration: none;
   transition: background-color 0.4s ease, color 0.4s ease, padding-left 0.4s ease;
@@ -401,24 +400,20 @@ a {
   font-size: clamp(1.3rem, 2.8vw, 2.1rem);
 }
 
-.fila-seccion {
-  grid-column: 2;
-}
-
 @media (min-width: 768px) {
   .fila {
-    grid-template-columns: 4rem 1fr 14rem;
+    grid-template-columns: 1fr 16rem;
   }
 
   .fila-seccion {
-    grid-column: auto;
     text-align: right;
   }
 }
 
-/* ---------- 9. Cita sobre negro ---------- */
+/* ---------- 9. Cita sobre negro con foto de fondo ---------- */
 .cita {
   position: relative;
+  overflow: hidden;
   margin-top: var(--aire);
   padding-top: var(--aire);
   padding-bottom: var(--aire);
@@ -426,13 +421,31 @@ a {
   color: var(--fondo);
 }
 
+.cita-foto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+}
+
+.cita-contenido {
+  position: relative;
+  z-index: 1;
+}
+
 .cita .dato {
   color: var(--acento);
+}
+.cita-autor {
+  margin-top: clamp(1.25rem, 3vw, 1.85rem);
 }
 
 .cita-texto {
   max-width: 70rem;
-  margin: 2rem 0 0;
+  margin: 0;
   font-size: clamp(2rem, 6.2vw, 5.6rem);
 }
 
@@ -443,7 +456,7 @@ a {
 
 /* ---------- 10. Cierre y pie ---------- */
 .pregunta {
-  margin: 1.5rem 0 0;
+  margin: 0;
   font-size: clamp(1.4rem, 2.6vw, 2rem);
 }
 
@@ -525,7 +538,6 @@ a {
   border-bottom: 1px solid var(--filete);
 }
 
-/* El tamaño final de la palabra lo calcula main.js para ocupar todo el ancho */
 .pie-gigante-marco {
   overflow: hidden;
   padding: 2rem 0 1rem;
@@ -544,7 +556,6 @@ a {
   padding-top: 1rem;
   border-top: 1px solid var(--filete);
 }
-
 
 /* ---------- 11. Formulario (Participá) ---------- */
 .formulario-editorial {
@@ -591,7 +602,6 @@ a {
   box-shadow: 0 0 0 3px rgba(101, 166, 191, 0.35);
 }
 
-/* Estados de validación controlados por participa.js */
 .campo-control.campo--invalido {
   border-color: #9e1c1c;
   border-left-width: 4px;
@@ -667,36 +677,29 @@ a {
   border-left-width: 5px;
   color: #9e1c1c;
 }
-/* ==========================================================
-   Divididos | setlist.css
-   Estilos dedicados para la experiencia "Armá tu lista de temas"
-   ========================================================== */
 
-.oculto {
-  display: none;
-}
-
-/* ---------- Caja de reglas visibles ---------- */
+/* ---------- 12. Lista de temas (setlist.html) ---------- */
 .reglas-caja {
   border: 1px solid #0f0f0f;
   background-color: #ffffff;
-  padding: 1.25rem 1.5rem;
+  padding: 1rem 1.1rem;
 }
 
 .reglas-titulo {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #0f0f0f;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.55rem;
   border-bottom: 1px solid rgba(15, 15, 15, 0.2);
-  padding-bottom: 0.4rem;
+  padding-bottom: 0.35rem;
+  font-size: 0.78rem;
 }
 
 .reglas-lista {
   margin: 0;
-  padding-left: 1.2rem;
-  font-size: 0.92rem;
-  line-height: 1.55;
+  padding-left: 1.15rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
   color: #0f0f0f;
 }
 
@@ -704,21 +707,20 @@ a {
   margin-top: 0.35rem;
 }
 
-/* ---------- Columna izquierda: Catálogo y filtros ---------- */
 .catalogo-panel {
   border-top: 2px solid #0f0f0f;
-  padding-top: 1.5rem;
+  padding-top: 1.25rem;
 }
 
 .buscador-grupo {
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 .buscador-etiqueta {
   display: block;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
   text-transform: uppercase;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
 }
 
 .buscador-input {
@@ -727,7 +729,9 @@ a {
   background-color: #ffffff;
   color: #0f0f0f;
   font-family: "Montserrat", sans-serif;
-  padding: 0.65rem 0.9rem;
+  font-size: 1rem;
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
 }
 
 .buscador-input:focus {
@@ -737,18 +741,23 @@ a {
 
 .filtros-grupo {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   gap: 0.45rem;
-  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.85rem;
 }
 
 .filtro-btn {
+  flex: 0 0 auto;
+  min-height: 40px;
   border: 1px solid #0f0f0f;
   background-color: transparent;
   color: #0f0f0f;
-  padding: 0.4rem 0.75rem;
-  font-size: 0.76rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -764,18 +773,19 @@ a {
 }
 
 .acciones-rapidas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
 }
 
 .btn-secundario {
+  min-height: 42px;
   border: 1px solid #0f0f0f;
   background-color: #e6f1f5;
   color: #0f0f0f;
-  padding: 0.45rem 0.85rem;
-  font-size: 0.78rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -788,9 +798,9 @@ a {
 }
 
 .estado-catalogo {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: rgba(15, 15, 15, 0.72);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.8rem;
 }
 
 .catalogo-lista {
@@ -798,14 +808,14 @@ a {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
 }
 
 .catalogo-item {
   border: 1px solid rgba(15, 15, 15, 0.28);
   background-color: #ffffff;
-  padding: 0.8rem 0.9rem;
+  padding: 0.85rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -826,14 +836,14 @@ a {
   font-family: "Archivo", sans-serif;
   font-weight: 800;
   text-transform: uppercase;
-  font-size: 0.98rem;
+  font-size: 1rem;
   line-height: 1.15;
   color: #0f0f0f;
   margin: 0;
 }
 
 .tema-meta {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   color: rgba(15, 15, 15, 0.75);
   margin: 0.2rem 0 0;
 }
@@ -843,7 +853,7 @@ a {
   align-self: flex-start;
   font-size: 0.68rem;
   text-transform: uppercase;
-  padding: 0.15rem 0.45rem;
+  padding: 0.16rem 0.45rem;
   background-color: #f4f3ef;
   border: 1px solid rgba(15, 15, 15, 0.25);
   color: #0f0f0f;
@@ -851,11 +861,12 @@ a {
 
 .btn-agregar {
   width: 100%;
+  min-height: 40px;
   border: 1px solid #0f0f0f;
   background-color: #0f0f0f;
   color: #f4f3ef;
-  padding: 0.38rem 0.6rem;
-  font-size: 0.74rem;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -874,51 +885,49 @@ a {
   cursor: not-allowed;
 }
 
-/* ---------- Columna derecha: Hoja celeste tipo escenario ---------- */
 .hoja-escenario {
   background-color: #cce3ec;
   border: 2px solid #0f0f0f;
-  box-shadow: 8px 8px 0 #0f0f0f;
-  padding: 1.6rem 1.4rem;
+  box-shadow: 5px 5px 0 #0f0f0f;
+  padding: 1.15rem 1rem;
   color: #0f0f0f;
-  position: sticky;
-  top: 5.5rem;
 }
 
 .hoja-cabecera {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 0.75rem;
   border-bottom: 2px solid #0f0f0f;
-  padding-bottom: 0.75rem;
-  margin-bottom: 0.75rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.65rem;
 }
 
 .hoja-sello {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
   margin-bottom: 0.2rem;
 }
 
 .hoja-titulo {
-  font-size: 1.45rem;
+  font-size: clamp(1.2rem, 5vw, 1.5rem);
   text-transform: uppercase;
   margin: 0;
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .hoja-contador {
   background-color: #0f0f0f;
   color: #f4f3ef;
-  padding: 0.3rem 0.65rem;
-  font-size: 0.85rem;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.82rem;
   white-space: nowrap;
 }
 
 .hoja-aviso {
-  font-size: 0.78rem;
-  margin-bottom: 0.85rem;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
   color: #0f0f0f;
 }
 
@@ -926,37 +935,35 @@ a {
   list-style: none;
   margin: 0;
   padding: 0;
-  min-height: 320px;
+  min-height: 140px;
 }
 
 .hoja-fila {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.48rem 0;
-  border-bottom: 1px solid rgba(15, 15, 15, 0.14);
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(15, 15, 15, 0.16);
 }
 
-/* Línea punteada imitando el corte de bloques y bises de las listas reales */
 .hoja-fila.corte-bloque {
   border-bottom: 2px dashed #0f0f0f;
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.85rem;
   margin-bottom: 0.35rem;
 }
 
 .hoja-info {
   display: flex;
   align-items: baseline;
-  gap: 0.45rem;
-  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
 .hoja-numero {
   font-family: "Source Code Pro", monospace;
   font-weight: 600;
-  font-size: 0.88rem;
-  min-width: 1.7rem;
+  font-size: 0.86rem;
+  min-width: 1.55rem;
 }
 
 .hoja-cancion {
@@ -964,7 +971,7 @@ a {
   font-weight: 900;
   font-stretch: 85%;
   text-transform: uppercase;
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   line-height: 1.15;
   letter-spacing: -0.01em;
   word-break: break-word;
@@ -972,28 +979,28 @@ a {
 
 .hoja-rol {
   font-family: "Source Code Pro", monospace;
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   text-transform: uppercase;
   background-color: #0f0f0f;
   color: #cce3ec;
-  padding: 0.1rem 0.35rem;
-  margin-left: 0.35rem;
+  padding: 0.12rem 0.38rem;
 }
 
 .hoja-controles {
-  display: flex;
-  align-items: center;
-  gap: 0.22rem;
-  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr) repeat(3, minmax(38px, auto));
+  gap: 0.3rem;
+  width: 100%;
 }
 
 .ctrl-btn {
   border: 1px solid #0f0f0f;
-  background-color: rgba(255, 255, 255, 0.65);
+  background-color: rgba(255, 255, 255, 0.72);
   color: #0f0f0f;
   font-family: "Source Code Pro", monospace;
-  font-size: 0.68rem;
-  padding: 0.18rem 0.36rem;
+  font-size: 0.72rem;
+  min-height: 36px;
+  padding: 0.25rem 0.45rem;
   cursor: pointer;
   line-height: 1.2;
 }
@@ -1015,8 +1022,8 @@ a {
 }
 
 .hoja-pie {
-  margin-top: 1.1rem;
-  padding-top: 0.9rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
   border-top: 2px solid #0f0f0f;
   display: flex;
   flex-direction: column;
@@ -1025,12 +1032,13 @@ a {
 
 .btn-confirmar {
   width: 100%;
+  min-height: 46px;
   border: 2px solid #0f0f0f;
   background-color: #0f0f0f;
   color: #f4f3ef;
-  padding: 0.8rem 1rem;
+  padding: 0.75rem 1rem;
   text-transform: uppercase;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -1048,8 +1056,9 @@ a {
 
 .btn-descargar {
   width: 100%;
+  min-height: 42px;
   border: 1px solid #0f0f0f;
-  background-color: rgba(255, 255, 255, 0.72);
+  background-color: rgba(255, 255, 255, 0.78);
   color: #0f0f0f;
   padding: 0.55rem 0.9rem;
   text-transform: uppercase;
@@ -1069,29 +1078,29 @@ a {
   cursor: not-allowed;
 }
 
-/* ---------- Diagnóstico editorial final ---------- */
 .diagnostico-panel {
-  margin-top: 3.5rem;
+  margin-top: 2.5rem;
   background-color: #0f0f0f;
   color: #f4f3ef;
   border: 2px solid #0f0f0f;
-  padding: 2rem;
+  padding: 1.35rem 1.15rem;
 }
 
 .diagnostico-rotulo {
   color: #65a6bf;
   margin: 0;
+  font-size: 0.76rem;
 }
 
 .diagnostico-titulo {
   color: #f4f3ef;
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
-  margin-bottom: 1rem;
+  font-size: clamp(1.45rem, 6vw, 2.3rem);
+  margin-bottom: 0.85rem;
 }
 
 .diagnostico-cuerpo p {
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: 0.94rem;
+  line-height: 1.6;
   margin-bottom: 0.75rem;
   color: #f4f3ef;
 }
@@ -1099,25 +1108,26 @@ a {
 .diagnostico-metricas {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
 }
 
 .metrica-chip {
   border: 1px solid #65a6bf;
-  padding: 0.35rem 0.7rem;
+  padding: 0.3rem 0.6rem;
   font-family: "Source Code Pro", monospace;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: #cce3ec;
 }
 
 .btn-reiniciar {
+  min-height: 46px;
   border: 2px solid #65a6bf;
   background-color: #65a6bf;
   color: #0f0f0f;
-  padding: 0.85rem 1.35rem;
+  padding: 0.75rem 1.25rem;
   text-transform: uppercase;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -1130,6 +1140,7 @@ a {
 }
 
 .btn-descargar-oscuro {
+  min-height: 42px;
   border: 1px solid #65a6bf;
   background-color: transparent;
   color: #cce3ec;
@@ -1146,35 +1157,69 @@ a {
   color: #0f0f0f;
 }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 991.98px) {
-  .hoja-escenario {
-    position: static;
-  }
-}
-
-@media (max-width: 575.98px) {
+@media (min-width: 576px) {
   .catalogo-lista {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hoja-escenario {
-    box-shadow: 5px 5px 0 #0f0f0f;
-    padding: 1.2rem 1rem;
+  .filtros-grupo {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
   }
 
-  .hoja-fila {
+  .acciones-rapidas {
+    display: flex;
     flex-wrap: wrap;
   }
 
+  .hoja-fila {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   .hoja-controles {
-    width: 100%;
-    justify-content: flex-end;
-    margin-top: 0.25rem;
+    display: flex;
+    width: auto;
+    gap: 0.22rem;
+    flex-shrink: 0;
+  }
+
+  .ctrl-btn {
+    min-height: 28px;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.38rem;
   }
 }
 
-/* ---------- Continuidad del recorrido ---------- */
+@media (min-width: 992px) {
+  .reglas-caja {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .catalogo-panel {
+    padding-top: 1.5rem;
+  }
+
+  .hoja-escenario {
+    position: sticky;
+    top: 5.5rem;
+    box-shadow: 8px 8px 0 #0f0f0f;
+    padding: 1.6rem 1.4rem;
+  }
+
+  .hoja-lista {
+    min-height: 320px;
+  }
+
+  .diagnostico-panel {
+    margin-top: 3.5rem;
+    padding: 2rem;
+  }
+}
+
+/* ---------- 13. Continuidad del recorrido ---------- */
 .navegacion-capitulo {
   border-top: 1px solid var(--tinta);
   background-color: var(--fondo);
@@ -1209,12 +1254,7 @@ a {
   }
 }
 
-/* ==========================================================
-   Divididos | Sección Créditos (creditos.html)
-   Agregar o reemplazar al final de css/estilos.css
-   ========================================================== */
-
-/* ---------- Cabecera editorial ---------- */
+/* ---------- 14. Sección Créditos (creditos.html) ---------- */
 .creditos-cabecera {
   padding-top: calc(var(--alto-encabezado) + clamp(3rem, 7vw, 5.5rem));
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
@@ -1236,7 +1276,6 @@ a {
   color: var(--tinta);
 }
 
-/* ---------- Bloques con alternancia cromática ---------- */
 .creditos-bloque {
   position: relative;
   padding-top: clamp(3.5rem, 8vw, 6.5rem);
@@ -1291,7 +1330,6 @@ a {
   margin-top: 1.1rem;
 }
 
-/* ---------- Ficha institucional (dl / dt / dd sobre celeste) ---------- */
 .ficha-lista {
   margin: 0;
   border-top: 2px solid #0f0f0f;
@@ -1332,7 +1370,6 @@ a {
   }
 }
 
-/* ---------- Archivo y fuentes (sobre negro) ---------- */
 .fuentes-lista {
   margin: 0;
   padding: 0;
@@ -1387,7 +1424,6 @@ a {
   }
 }
 
-/* ---------- Tarjetas técnicas (sobre blanco) ---------- */
 .tarjeta-tecnica {
   height: 100%;
   padding: 1.45rem 1.35rem;
@@ -1424,50 +1460,7 @@ a {
   line-height: 1.6;
 }
 
-/* Ítem activo del submenú: texto blanco y número celeste sobre fondo negro */
-.encabezado .dropdown-item.active,
-.encabezado .dropdown-item:active {
-  background-color: var(--tinta);
-  color: var(--fondo);
-}
-
-.encabezado .dropdown-item.active .dato,
-.encabezado .dropdown-item:active .dato {
-  color: var(--acento);
-}
-/* ---------- Selección de texto personalizada ---------- */
-::selection {
-  background-color: var(--acento);
-  color: #0f0f0f;
-}
-
-::-moz-selection {
-  background-color: var(--acento);
-  color: #0f0f0f;
-}
-
-/* En zonas con fondo celeste, usamos un celeste más claro para mantener el contraste */
-.creditos-bloque--celeste ::selection,
-.bloque-celeste ::selection,
-.hoja-escenario ::selection {
-  background-color: #cce3ec;
-  color: #0f0f0f;
-}
-
-.creditos-bloque--celeste ::-moz-selection,
-.bloque-celeste ::-moz-selection,
-.hoja-escenario ::-moz-selection {
-  background-color: #cce3ec;
-  color: #0f0f0f;
-}
-
-
-/* ==========================================================
-   Divididos | css/reflexion.css
-   Estilos dedicados para reflexion.html (Enfoque Mobile-First)
-   ========================================================== */
-
-/* ---------- 1. Barra superior de progreso de lectura ---------- */
+/* ---------- 15. Sección Reflexión (reflexion.html) ---------- */
 .rfl-progreso {
   position: fixed;
   top: 0;
@@ -1488,7 +1481,6 @@ a {
   transform-origin: left center;
 }
 
-/* ---------- 2. Cabecera editorial con foto de fondo de la banda ---------- */
 .rfl-cabecera {
   position: relative;
   display: flex;
@@ -1533,7 +1525,6 @@ a {
   transform-origin: left center;
 }
 
-/* ---------- 3. Tramos narrativos y climas visuales ---------- */
 .rfl-tramo {
   position: relative;
   padding-top: clamp(3.5rem, 8vw, 6.5rem);
@@ -1555,7 +1546,6 @@ a {
   color: #f4f3ef;
 }
 
-/* ---------- 4. Tipografía editorial y resaltados ---------- */
 .rfl-parrafo {
   max-width: 100%;
   margin: 0;
@@ -1597,7 +1587,6 @@ a {
   color: #65a6bf;
 }
 
-/* Subtítulo de la sección celeste */
 .rfl-subtitulo {
   max-width: 52rem;
   margin: 0;
@@ -1618,7 +1607,6 @@ a {
   background-color: var(--acento);
 }
 
-/* ---------- 5. Efecto pincel en palabras y letras ---------- */
 .rfl-palabra {
   display: inline-block;
   white-space: nowrap;
@@ -1635,7 +1623,6 @@ em .rfl-letra {
   margin-right: -0.08em;
 }
 
-/* ---------- 6. Cita de Ricardo Mollo + párrafo colectivo sobre fondo ---------- */
 .rfl-cita {
   position: relative;
   margin-top: 0;
@@ -1678,7 +1665,6 @@ em .rfl-letra {
   line-height: 1.75;
 }
 
-/* ---------- 7. Frase protagonista y 3 fotos personales en horizontal ---------- */
 .rfl-frase-cierre {
   max-width: 56rem;
   margin: 0;
@@ -1718,34 +1704,38 @@ em .rfl-letra {
   transform: scale(1.04);
 }
 
-/* ---------- 8. Selección de texto en bloque celeste ---------- */
-.rfl-tramo--celeste ::selection {
-  background-color: #65a6bf;
-  color: #0f0f0f;
-}
-
-.rfl-tramo--celeste ::-moz-selection {
-  background-color: #65a6bf;
-  color: #0f0f0f;
-}
-
-/* ---------- 9. Escala progresiva: Tablets chicas (>= 576px) ---------- */
 @media (min-width: 576px) {
   .rfl-cabecera {
     min-height: 62vh;
   }
 }
 
-/* ---------- 10. Escala progresiva: Tablets (>= 768px) ---------- */
 @media (min-width: 768px) {
   .rfl-cabecera {
     min-height: 68vh;
   }
 }
 
-/* ---------- 11. Escala progresiva: Escritorio (>= 992px) ---------- */
 @media (min-width: 992px) {
   .rfl-cabecera {
     min-height: 72vh;
   }
+}
+
+/* ---------- 16. Selección de texto personalizada ---------- */
+::selection {
+  background-color: var(--acento);
+  color: #0f0f0f;
+}
+
+.creditos-bloque--celeste ::selection,
+.bloque-celeste ::selection,
+.hoja-escenario ::selection {
+  background-color: #cce3ec;
+  color: #0f0f0f;
+}
+
+.rfl-tramo--celeste ::selection {
+  background-color: #65a6bf;
+  color: #0f0f0f;
 }
