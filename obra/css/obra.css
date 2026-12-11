@@ -633,3 +633,259 @@
 .encabezado .dropdown-item:active .dato {
   color: var(--acento);
 }
+
+
+/* ==========================================================
+   Divididos | obra/css/ultimo.css
+   Estilos editoriales mobile-first para 005 / Último disco
+   ========================================================== */
+
+/* ---------- 1. Cabecera editorial con imagen de fondo ---------- */
+.ult-cabecera {
+  position: relative;
+  overflow: hidden;
+  background-color: #0f0f0f;
+  color: #f4f3ef;
+  padding-top: calc(var(--alto-encabezado) + clamp(1.25rem, 3vw, 2.25rem));
+  padding-bottom: clamp(2.75rem, 4.5vw, 4.25rem);
+}
+
+.ult-cabecera::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 15, 15, 0.74) 0%,
+    rgba(15, 15, 15, 0.5) 55%,
+    rgba(15, 15, 15, 0.9) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ult-cabecera-foto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 118%;
+  object-fit: cover;
+  opacity: 0.42;
+}
+
+.ult-cabecera-contenido {
+  position: relative;
+  z-index: 2;
+}
+
+.ult-titulo {
+  font-size: clamp(2.45rem, 5.6vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #f4f3ef;
+  margin: 0 0 1.25rem;
+}
+
+.ult-bajada {
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  line-height: 1.65;
+  color: rgba(244, 243, 239, 0.88);
+  max-width: 54ch;
+  margin: 0;
+}
+
+.ult-tapa-marco {
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid rgba(244, 243, 239, 0.24);
+  background-color: #161616;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.ult-tapa-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- 2. Bloque 1: Lo analógico (dos párrafos lado a lado) ---------- */
+.ult-bloque-papel {
+  background-color: var(--fondo, #f4f3ef);
+  color: var(--tinta, #0f0f0f);
+  padding: clamp(3rem, 5.5vw, 4.75rem) 0;
+}
+
+.ult-subtitulo {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.ult-subtitulo--analogico {
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--filete, rgba(15, 15, 15, 0.16));
+}
+
+.ult-lectura-editorial {
+  font-size: clamp(1.06rem, 1.3vw, 1.2rem);
+  line-height: 1.72;
+  margin: 0;
+}
+
+.ult-enfasis {
+  font-weight: 600;
+  color: #0f0f0f;
+}
+
+/* Efecto pincel letra por letra */
+.ult-palabra {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ult-letra {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ---------- 3. Bloque 2: Oscuro sin título ---------- */
+.ult-bloque-oscuro {
+  position: relative;
+  overflow: hidden;
+  background-color: #0f0f0f;
+  color: #f4f3ef;
+  padding: clamp(3.5rem, 6.5vw, 5.5rem) 0;
+}
+
+.ult-bloque-oscuro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 15, 15, 0.74);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ult-oscuro-fondo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 118%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.ult-oscuro-contenido {
+  position: relative;
+  z-index: 2;
+}
+
+.ult-parrafo-destacado {
+  font-size: clamp(1.15rem, 1.95vw, 1.55rem);
+  line-height: 1.65;
+  color: #f4f3ef;
+  margin: 0;
+  padding-left: clamp(1rem, 2.5vw, 1.75rem);
+  border-left: 2px solid var(--acento, #65a6bf);
+}
+
+/* ---------- 4. Bloque 3: Sonidos, barro y piel (compacto, sin aire sobrante) ---------- */
+.ult-bloque-sonidos {
+  background-color: #ffffff;
+  color: var(--tinta, #0f0f0f);
+  border-top: 1px solid var(--filete, rgba(15, 15, 15, 0.14));
+  padding: clamp(2.75rem, 4.5vw, 4rem) 0;
+}
+
+.ult-lectura-compacta {
+  font-size: clamp(1.04rem, 1.25vw, 1.16rem);
+  line-height: 1.68;
+}
+
+.ult-foto-figura-compacta {
+  margin: 0;
+}
+
+.ult-foto-compacta {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--filete, rgba(15, 15, 15, 0.14));
+}
+
+.ult-epigrafe {
+  margin-top: 0.6rem;
+  font-size: 0.76rem;
+  color: rgba(15, 15, 15, 0.65);
+}
+
+/* ---------- 5. Bloque 4: Celeste editorial con acceso a Spotify ---------- */
+.ult-bloque-spotify {
+  background-color: #cce3ec;
+  color: #0f0f0f;
+  border-top: 1px solid rgba(15, 15, 15, 0.14);
+  padding: clamp(2.75rem, 4.5vw, 4rem) 0;
+}
+
+.ult-spotify-etiqueta {
+  color: rgba(15, 15, 15, 0.72);
+  margin: 0 0 0.5rem;
+}
+
+.ult-boton-spotify {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  background-color: #0f0f0f;
+  color: #f4f3ef;
+  text-decoration: none;
+  border: 1px solid #0f0f0f;
+  font-size: 0.82rem;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.ult-boton-spotify:hover,
+.ult-boton-spotify:focus-visible {
+  background-color: transparent;
+  color: #0f0f0f;
+  transform: translateY(-2px);
+}
+
+.ult-spotify-contenedor {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(15, 15, 15, 0.15);
+}
+
+.ult-spotify-iframe {
+  display: block;
+  width: 100%;
+  height: 352px;
+  border: 0;
+  border-radius: 12px;
+}
+
+/* ---------- 6. Preparación de animaciones ---------- */
+.lumina-titulo,
+.lumina-texto,
+.lumina-imagen {
+  will-change: transform, opacity, filter, clip-path;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumina-titulo,
+  .lumina-texto,
+  .lumina-imagen {
+    opacity: 1 !important;
+    filter: none !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+}
