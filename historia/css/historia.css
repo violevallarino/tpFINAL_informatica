@@ -402,3 +402,135 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+
+
+/* ---------- 8. Galería de archivo de recitales (003 / vivo.html) ----------
+   Mobile-first: base 360px, escalado con min-width.
+   Swiper y GLightbox se cargan antes que historia.css, así que estos estilos los sobrescriben. */
+.vivo-galeria-archivo {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--aire);
+  padding-bottom: var(--aire);
+  background-color: #0f0f0f;
+  color: #f4f3ef;
+  border-top: 1px solid rgba(101, 166, 191, 0.35);
+}
+
+.vivo-galeria-rotulo {
+  margin-bottom: 1.25rem;
+  color: var(--acento);
+}
+
+.vivo-galeria-carrusel {
+  margin-top: 2.5rem;
+}
+
+.vivo-galeria-diapositiva {
+  margin: 0;
+}
+
+.vivo-galeria-enlace {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(101, 166, 191, 0.45);
+  background-color: #161616;
+}
+
+.vivo-galeria-enlace:focus-visible {
+  outline-offset: -4px;
+}
+
+.vivo-galeria-foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.vivo-galeria-enlace:hover .vivo-galeria-foto,
+.vivo-galeria-enlace:focus-visible .vivo-galeria-foto {
+  transform: scale(1.04);
+}
+
+/* Controles: pista + flechas. En celular apilados, desde 576px en fila */
+.vivo-galeria-controles {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.vivo-galeria-pista {
+  color: rgba(244, 243, 239, 0.7);
+}
+
+.vivo-galeria-flechas {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Las flechas de Swiper salen de posición absoluta: las volvemos parte del flujo */
+.vivo-galeria-flecha {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  width: 3rem;
+  height: 3rem;
+  margin-top: 0;
+  border: 1px solid #65a6bf;
+  border-radius: 0;
+  background-color: transparent;
+  color: #f4f3ef;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Reemplazamos el ícono interno de Swiper por flechas de texto */
+.vivo-galeria-flecha::after {
+  content: "←";
+  font-family: var(--fuente-dato);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.vivo-galeria-flecha--siguiente::after {
+  content: "→";
+}
+
+.vivo-galeria-flecha:hover:not(.swiper-button-disabled),
+.vivo-galeria-flecha:focus-visible {
+  background-color: #65a6bf;
+  color: #0f0f0f;
+}
+
+@media (min-width: 576px) {
+  .vivo-galeria-controles {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (min-width: 768px) {
+  .vivo-galeria-flecha {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vivo-galeria-foto,
+  .vivo-galeria-flecha {
+    transition: none;
+  }
+
+  .vivo-galeria-enlace:hover .vivo-galeria-foto,
+  .vivo-galeria-enlace:focus-visible .vivo-galeria-foto {
+    transform: none;
+  }
+}
