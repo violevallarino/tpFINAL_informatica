@@ -1,78 +1,17 @@
 // ==========================================================
 // Divididos | historia/js/historia.js
-// Interacciones específicas para las páginas de Historia
+// Animaciones propias de las páginas de Historia.
+// Usa parallaxFoto() de ../js/main.js; el encabezado lo controla main.js.
 // ==========================================================
 
 const cabeceraHistoria = document.querySelector(".cabecera-historia");
-const encabezadoSitio = document.querySelector(".encabezado");
 const citaHistoria = document.querySelector(".cita-historia");
 const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function controlarEncabezadoHistoria() {
-  if (!cabeceraHistoria || !encabezadoSitio || typeof ScrollTrigger === "undefined") return;
-
-  // Arranca transparente sobre la foto oscura de cabecera, igual que en la portada
-  encabezadoSitio.classList.remove("encabezado--solido");
-
-  ScrollTrigger.create({
-    trigger: cabeceraHistoria,
-    start: "bottom top+=70",
-    onEnter: function () {
-      encabezadoSitio.classList.add("encabezado--solido");
-    },
-    onLeaveBack: function () {
-      encabezadoSitio.classList.remove("encabezado--solido");
-    }
-  });
-}
-
-function animarCabeceraHistoria() {
-  if (!cabeceraHistoria || typeof gsap === "undefined") return;
-
-  gsap.to(".cabecera-historia-foto", {
-    yPercent: 12,
-    scale: 1.08,
-    ease: "none",
-    scrollTrigger: {
-      trigger: cabeceraHistoria,
-      start: "top top",
-      end: "bottom top",
-      scrub: true
-    }
-  });
-}
-
-function animarFotoCita() {
-  if (!citaHistoria || typeof gsap === "undefined") return;
-
-  gsap.fromTo(".cita-foto",
-    { yPercent: -8, scale: 1.1 },
-    {
-      yPercent: 8,
-      scale: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: citaHistoria,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true
-      }
-    }
-  );
-}
-
-if (!sinMovimiento) {
-  controlarEncabezadoHistoria();
-  animarCabeceraHistoria();
-  animarFotoCita();
-}
-
-
-
-// ---------- Animaciones específicas de 002 / La transformación ----------
+// ---------- 002 / La transformación: progreso de lectura ----------
 function animarProgresoEras() {
   const barraProgreso = document.querySelector(".progreso-eras-barra");
-  if (!barraProgreso || typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+  if (!barraProgreso) return;
 
   gsap.to(barraProgreso, {
     scaleX: 1,
@@ -86,9 +25,9 @@ function animarProgresoEras() {
   });
 }
 
+// ---------- 002 / La transformación: líneas de era y recorrido vertical ----------
 function animarLineasDeEra() {
   const lineas = gsap.utils.toArray(".era-linea");
-  if (!lineas.length || typeof gsap === "undefined") return;
 
   lineas.forEach(function (linea) {
     gsap.from(linea, {
@@ -118,12 +57,11 @@ function animarLineasDeEra() {
   }
 }
 
+// ---------- Fotografías de archivo: entrada y zoom suave ----------
 function animarFotosArchivo() {
-  const marcos = gsap.utils.toArray(".marco-archivo");
-  if (!marcos.length || typeof gsap === "undefined") return;
-
-  marcos.forEach(function (marco) {
+  gsap.utils.toArray(".marco-archivo").forEach(function (marco) {
     const imagen = marco.querySelector(".foto-archivo");
+
     gsap.from(marco, {
       y: 35,
       opacity: 0,
@@ -151,10 +89,22 @@ function animarFotosArchivo() {
   });
 }
 
+// ---------- Arranque ----------
 if (!sinMovimiento) {
+  parallaxFoto(cabeceraHistoria, document.querySelector(".cabecera-historia-foto"), {
+    hasta: { yPercent: 12, scale: 1.08 },
+    inicio: "top top",
+    fin: "bottom top"
+  });
+
+  parallaxFoto(citaHistoria, citaHistoria && citaHistoria.querySelector(".cita-foto"), {
+    desde: { yPercent: -8, scale: 1.1 },
+    hasta: { yPercent: 8, scale: 1 },
+    inicio: "top bottom",
+    fin: "bottom top"
+  });
+
   animarProgresoEras();
   animarLineasDeEra();
   animarFotosArchivo();
 }
-
-

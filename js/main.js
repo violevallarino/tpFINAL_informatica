@@ -1,9 +1,12 @@
 // ==========================================================
-// Divididos | main.js
+// Divididos | js/main.js
+// Comportamiento compartido por todas las páginas.
+// Las funciones de esta hoja son globales: otras hojas de script
+// (historia.js, reflexion.js...) pueden llamarlas.
 // ==========================================================
 
-// ---------- Variables globales ----------
-const cuerpo = document.querySelector("body");
+// ---------- Referencias compartidas ----------
+const cuerpo = document.body;
 const encabezado = document.querySelector(".encabezado");
 const hero = document.querySelector(".hero");
 const tituloHero = document.querySelector(".hero-titulo");
@@ -16,12 +19,11 @@ const menosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").ma
 let scrollSuave = null;
 let inicioTerminado = false;
 
-// ---------- Título de la portada ----------
+// ---------- Ajuste de tamaño (GSAP escribe el estilo; no usamos element.style) ----------
 function ajustarTitulo() {
   if (!tituloHero || !mitadIzquierda || !mitadDerecha) return;
 
-  tituloHero.style.fontStretch = "125%";
-  tituloHero.style.fontSize = "100px";
+  gsap.set(tituloHero, { fontStretch: "125%", fontSize: "100px" });
 
   let anchoNatural = mitadIzquierda.offsetWidth + mitadDerecha.offsetWidth;
   if (pantallaChica.matches) {
@@ -29,15 +31,15 @@ function ajustarTitulo() {
   }
 
   const tamano = (100 * tituloHero.clientWidth) / anchoNatural;
-  tituloHero.style.fontSize = tamano * 0.98 + "px";
+  gsap.set(tituloHero, { fontSize: tamano * 0.98 + "px" });
 }
 
 function ajustarMarcaPie() {
   if (!marcaPie) return;
 
-  marcaPie.style.fontSize = "100px";
+  gsap.set(marcaPie, { fontSize: "100px" });
   const tamano = (100 * marcaPie.parentElement.clientWidth) / marcaPie.offsetWidth;
-  marcaPie.style.fontSize = tamano * 0.99 + "px";
+  gsap.set(marcaPie, { fontSize: tamano * 0.99 + "px" });
 }
 
 function ajustarTextos() {
@@ -50,21 +52,20 @@ function dividirCita() {
   if (!textoCita) return;
 
   const frase = textoCita.textContent.trim();
-  const palabras = frase.split(" ");
-
   textoCita.setAttribute("aria-label", frase);
-  textoCita.textContent = "";
 
-  for (let i = 0; i < palabras.length; i++) {
+  const palabras = frase.split(" ").map(function (texto) {
     const palabra = document.createElement("span");
     palabra.classList.add("palabra");
     palabra.setAttribute("aria-hidden", "true");
-    palabra.innerText = palabras[i];
-    textoCita.append(palabra);
-  }
+    palabra.textContent = texto;
+    return palabra;
+  });
+
+  textoCita.replaceChildren(...palabras);
 }
 
-// ---------- Scroll suave ----------
+// ---------- Scroll suave (Lenis + ScrollTrigger) ----------
 function activarScrollSuave() {
   gsap.registerPlugin(ScrollTrigger);
 
@@ -76,7 +77,7 @@ function activarScrollSuave() {
   gsap.ticker.lagSmoothing(0);
 }
 
-// ---------- Animación de inicio ----------
+// ---------- Animación de inicio de la portada ----------
 function animarInicio() {
   if (!hero || !tituloHero) {
     cuerpo.classList.remove("bloqueado");
@@ -85,13 +86,13 @@ function animarInicio() {
   }
 
   const ancho = { valor: 62 };
-  tituloHero.style.fontStretch = "62%";
+  gsap.set(tituloHero, { fontStretch: "62%" });
 
   const lineaDeTiempo = gsap.timeline({
     onComplete: function () {
       inicioTerminado = true;
       cuerpo.classList.remove("bloqueado");
-      if (scrollSuave) { scrollSuave.start(); }
+      if (scrollSuave) scrollSuave.start();
       ScrollTrigger.refresh();
     }
   });
@@ -105,7 +106,7 @@ function animarInicio() {
       duration: 2.4,
       ease: "power4.inOut",
       onUpdate: function () {
-        tituloHero.style.fontStretch = ancho.valor + "%";
+        gsap.set(tituloHero, { fontStretch: ancho.valor + "%" });
       }
     }, 0.5)
     .to(".hero-corte-linea", { opacity: 0, duration: 0.6 }, 2.5)
@@ -113,23 +114,48 @@ function animarInicio() {
     .to(encabezado, { opacity: 1, duration: 1 }, 3.0);
 }
 
-// ---------- Movimientos al deslizar ----------
+// ---------- Encabezado: transparente sobre la cabecera, sólido al deslizar ----------
 function controlarEncabezado() {
   if (!encabezado) return;
 
-  if (!hero) {
+  const disparador = document.querySelector(".hero, .cabecera-historia");
+
+  if (!disparador) {
     encabezado.classList.add("encabezado--solido");
     return;
   }
 
   ScrollTrigger.create({
-    trigger: hero,
+    trigger: disparador,
     start: "bottom top+=70",
     onEnter: function () { encabezado.classList.add("encabezado--solido"); },
     onLeaveBack: function () { encabezado.classList.remove("encabezado--solido"); }
   });
 }
 
+// ---------- Parallax de fotografías de fondo (función reutilizable) ----------
+// opciones: { desde (opcional), hasta, inicio (opcional), fin (opcional) }
+function parallaxFoto(disparador, foto, opciones) {
+  if (!disparador || !foto || typeof gsap === "undefined") return;
+
+  const configuracion = {
+    ease: "none",
+    scrollTrigger: {
+      trigger: disparador,
+      start: opciones.inicio || "top top",
+      end: opciones.fin || "bottom top",
+      scrub: true
+    }
+  };
+
+  if (opciones.desde) {
+    gsap.fromTo(foto, opciones.desde, { ...opciones.hasta, ...configuracion });
+  } else {
+    gsap.to(foto, { ...opciones.hasta, ...configuracion });
+  }
+}
+
+// ---------- Movimientos al deslizar ----------
 function animarPortadaAlDeslizar() {
   if (!hero) return;
 
@@ -137,15 +163,16 @@ function animarPortadaAlDeslizar() {
     yPercent: -28, opacity: 0.1, ease: "none",
     scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true }
   });
-  gsap.to(".hero-foto", {
-    scale: 1.14, yPercent: 8, ease: "none",
-    scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true }
+
+  parallaxFoto(hero, document.querySelector(".hero-foto"), {
+    hasta: { yPercent: 8, scale: 1.14 },
+    inicio: "top top",
+    fin: "bottom top"
   });
 }
 
 function revelarBloques() {
-  const bloques = gsap.utils.toArray(".revelar");
-  bloques.forEach(function (bloque) {
+  gsap.utils.toArray(".revelar").forEach(function (bloque) {
     gsap.from(bloque, {
       y: 50, opacity: 0, duration: 1.4, ease: "power3.out",
       scrollTrigger: { trigger: bloque, start: "top 88%", once: true }
@@ -163,15 +190,12 @@ function revelarIndice() {
 }
 
 function animarBanda() {
-  if (!document.querySelector(".banda")) return;
-
-  gsap.fromTo(".banda-foto",
-    { yPercent: 0, scale: 1.15 },
-    {
-      yPercent: -14, scale: 1, ease: "none",
-      scrollTrigger: { trigger: ".banda", start: "top bottom", end: "bottom top", scrub: true }
-    }
-  );
+  parallaxFoto(document.querySelector(".banda"), document.querySelector(".banda-foto"), {
+    desde: { yPercent: 0, scale: 1.15 },
+    hasta: { yPercent: -14, scale: 1 },
+    inicio: "top bottom",
+    fin: "bottom top"
+  });
 }
 
 function animarCita() {
@@ -187,15 +211,12 @@ function animarCita() {
 }
 
 function animarMarcaPie() {
-  if (!document.querySelector(".pie-gigante-marco")) return;
-
-  gsap.fromTo(".pie-gigante",
-    { yPercent: 40 },
-    {
-      yPercent: 0, ease: "none",
-      scrollTrigger: { trigger: ".pie-gigante-marco", start: "top bottom", end: "bottom bottom", scrub: true }
-    }
-  );
+  parallaxFoto(document.querySelector(".pie-gigante-marco"), document.querySelector(".pie-gigante"), {
+    desde: { yPercent: 40 },
+    hasta: { yPercent: 0 },
+    inicio: "top bottom",
+    fin: "bottom bottom"
+  });
 }
 
 // ---------- Arranque ----------
@@ -222,7 +243,7 @@ if (menosMovimiento) {
     gsap.set(".mitad-izq", { x: "-75vw" });
     gsap.set(".mitad-der", { x: "75vw" });
     gsap.set(".hero-detalle", { opacity: 0, y: 12 });
-    gsap.set(encabezado, { opacity: 0 });
+    if (encabezado) gsap.set(encabezado, { opacity: 0 });
     scrollSuave.stop();
 
     document.fonts.ready.then(function () {
@@ -235,5 +256,7 @@ if (menosMovimiento) {
 }
 
 window.addEventListener("resize", function () {
-  if (menosMovimiento || inicioTerminado || !hero) { ajustarTextos(); }
+  if (menosMovimiento || inicioTerminado || !hero) {
+    ajustarTextos();
+  }
 });

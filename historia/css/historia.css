@@ -1,7 +1,7 @@
 /* ==========================================================
    Divididos | historia/css/historia.css
-   Estilos específicos para la sección Historia y territorio.
-   Se carga después de ../css/estilos.css
+   Solo lo exclusivo de Historia. Lo compartido vive en ../css/estilos.css.
+   Mobile-first: base 360px, escalado con min-width.
    ========================================================== */
 
 /* ---------- 1. Cabecera editorial de sección ---------- */
@@ -9,7 +9,7 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: 78vh;
+  min-height: 68vh;
   padding-top: calc(var(--alto-encabezado) + 3rem);
   padding-bottom: clamp(3.5rem, 8vw, 6rem);
   overflow: hidden;
@@ -53,7 +53,13 @@
   color: #f4f3ef;
 }
 
-/* ---------- 2. Fondos alternados: claro, oscuro y celeste ---------- */
+@media (min-width: 768px) {
+  .cabecera-historia {
+    min-height: 78vh;
+  }
+}
+
+/* ---------- 2. Fondos alternados ---------- */
 .bloque-claro {
   background-color: #f4f3ef;
   color: #0f0f0f;
@@ -121,27 +127,15 @@
   line-height: 1.75;
 }
 
-/* ---------- 4. Cita destacada de Luca con foto de fondo ---------- */
+/* ---------- 4. Cita destacada con foto de fondo ---------- */
 .cita-historia {
-  position: relative;
   margin-top: 0;
-  overflow: hidden;
   border-top: 1px solid rgba(101, 166, 191, 0.35);
 }
 
-.cita-foto {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
+.cita-historia .cita-foto {
   height: 120%;
-  object-fit: cover;
   opacity: 0.28;
-}
-
-.cita-contenido {
-  position: relative;
-  z-index: 1;
 }
 
 .cita-luca {
@@ -149,43 +143,29 @@
   line-height: 1.08;
 }
 
-/* ---------- 5. Navegación al siguiente capítulo ---------- */
+/* ---------- 5. Navegación al siguiente capítulo ----------
+   Estos valores difieren de estilos.css (fondo, padding y gap).
+   Se conservan para no cambiar la vista de Historia. */
 .navegacion-capitulo {
-  border-top: 1px solid #0f0f0f;
   background-color: #f4f3ef;
 }
 
 .capitulo-enlace {
-  display: flex;
-  flex-direction: column;
   gap: 0.65rem;
   padding-top: clamp(3rem, 7vw, 5rem);
   padding-bottom: clamp(3rem, 7vw, 5rem);
-  text-decoration: none;
-  color: #0f0f0f;
-  transition: padding-left 0.35s ease, color 0.35s ease;
 }
 
 .capitulo-enlace:hover,
 .capitulo-enlace:focus-visible {
   padding-left: 1rem;
-  color: var(--filete);
 }
 
 .capitulo-siguiente {
   font-size: clamp(1.8rem, 4.5vw, 3.6rem);
 }
 
-/* ---------- 6. Responsive ---------- */
-@media (max-width: 767.98px) {
-  .cabecera-historia {
-    min-height: 68vh;
-  }
-}
-
-
-
-/* ---------- 7. Dinámica de eras (002 / La transformación) ---------- */
+/* ---------- 6. Dinámica de eras (002 / La transformación) ---------- */
 .progreso-eras {
   position: fixed;
   top: 0;
@@ -261,7 +241,7 @@
 
 .marco-archivo--borde-oscuro {
   border-color: #0f0f0f;
-  box-shadow: 8px 8px 0 #0f0f0f;
+  box-shadow: 5px 5px 0 #0f0f0f;
 }
 
 .marco-archivo--filete {
@@ -276,7 +256,7 @@
   transform: scale(1.06);
 }
 
-/* Línea vertical cronológica en la etapa 1995 - 2000 */
+/* Línea vertical cronológica en 1995 - 2000 */
 .recorrido-vertical {
   position: relative;
   padding-left: clamp(1.25rem, 3vw, 2.25rem);
@@ -292,17 +272,13 @@
   transform-origin: top center;
 }
 
-@media (max-width: 767.98px) {
+@media (min-width: 768px) {
   .marco-archivo--borde-oscuro {
-    box-shadow: 5px 5px 0 #0f0f0f;
+    box-shadow: 8px 8px 0 #0f0f0f;
   }
 }
 
-/* ==========================================================
-   Estilos específicos para 003 / El vivo y Flores (vivo.html)
-   ========================================================== */
-
-/* Alto contraste para lectura sobre fondos claros y celestes */
+/* ---------- 7. El vivo y Flores (003 / vivo.html) ---------- */
 .vivo-texto-oscuro {
   color: #0f0f0f;
 }
@@ -321,7 +297,6 @@
   color: #65a6bf;
 }
 
-/* Escalado tipográfico para igualar la altura de las columnas de imagen */
 .vivo-texto-equilibrado {
   font-size: clamp(1.06rem, 1.3vw, 1.22rem);
   line-height: 1.78;
@@ -350,10 +325,10 @@
   color: rgba(15, 15, 15, 0.78);
 }
 
-/* Ficha de datos clave arriba de los bloques narrativos */
+/* Ficha de datos clave: 1 columna en celular, 3 en escritorio */
 .vivo-ficha-strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 1.25rem;
   padding-bottom: 1.5rem;
   border-bottom: 1px solid rgba(15, 15, 15, 0.22);
@@ -384,7 +359,7 @@
   line-height: 1.15;
 }
 
-/* Proporción 4:3 controlada para alinear foto y texto sin espacios muertos */
+/* Proporción 4:3 para alinear foto y texto */
 .vivo-figura-compacta {
   margin: 0;
   height: 100%;
@@ -408,7 +383,7 @@
   object-fit: cover;
 }
 
-/* Contraste reforzado en la cita final sobre mollo.jpg */
+/* Contraste reforzado en la cita final */
 .vivo-cita-oscura::after {
   content: "";
   position: absolute;
@@ -422,19 +397,8 @@
   z-index: 2;
 }
 
-@media (max-width: 767.98px) {
+@media (min-width: 768px) {
   .vivo-ficha-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-/* Ítem activo del submenú: texto blanco y número celeste sobre fondo negro */
-.encabezado .dropdown-item.active,
-.encabezado .dropdown-item:active {
-  background-color: var(--tinta);
-  color: var(--fondo);
-}
-
-.encabezado .dropdown-item.active .dato,
-.encabezado .dropdown-item:active .dato {
-  color: var(--acento);
 }
