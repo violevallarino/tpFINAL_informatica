@@ -1609,22 +1609,20 @@ a {
   background-color: var(--acento);
 }
 
-.rfl-palabra {
+.pincel .rfl-palabra {
   display: inline-block;
   white-space: nowrap;
 }
 
-.rfl-letra {
+.pincel .rfl-letra {
   display: inline-block;
-  will-change: transform;
 }
 
-em .rfl-palabra,
-em .rfl-letra {
+.pincel em .rfl-palabra,
+.pincel em .rfl-letra {
   padding-right: 0.08em;
   margin-right: -0.08em;
 }
-
 .rfl-cita {
   position: relative;
   margin-top: 0;

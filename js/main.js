@@ -16,6 +16,7 @@ const textoCita = document.querySelector(".cita-texto");
 const marcaPie = document.querySelector(".pie-gigante");
 const pantallaChica = window.matchMedia("(max-width: 767.98px)");
 const menosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cursorFino = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 let scrollSuave = null;
 let inicioTerminado = false;
 
@@ -118,7 +119,7 @@ function animarInicio() {
 function controlarEncabezado() {
   if (!encabezado) return;
 
-  const disparador = document.querySelector(".hero, .cabecera-historia");
+ const disparador = document.querySelector(".hero, .cabecera-historia, .rfl-cabecera, .ult-cabecera");
 
   if (!disparador) {
     encabezado.classList.add("encabezado--solido");
@@ -153,6 +154,166 @@ function parallaxFoto(disparador, foto, opciones) {
   } else {
     gsap.to(foto, { ...opciones.hasta, ...configuracion });
   }
+}
+
+// ---------- Pincel: las letras se elevan al pasar el mouse (solo con cursor fino) ----------
+// Se activa en cualquier bloque con la clase .pincel.
+function activarPincel() {
+  if (!cursorFino || typeof gsap === "undefined") return;
+
+  const bloquesPincel = document.querySelectorAll(".pincel");
+  if (!bloquesPincel.length) return;
+
+  const elementosAnimables = [];
+
+  function envolverNodosTexto(nodoPadre, dentroDeItalica) {
+    const hijos = Array.from(nodoPadre.childNodes);
+
+    hijos.forEach(function (hijo) {
+      if (hijo.nodeType === Node.TEXT_NODE) {
+        const texto = hijo.nodeValue;
+        if (!texto) return;
+
+        const fragmento = document.createDocumentFragment();
+        const partes = texto.split(/(\s+)/);
+
+        partes.forEach(function (parte) {
+          if (!parte) return;
+
+          if (/^\s+$/.test(parte)) {
+            fragmento.appendChild(document.createTextNode(parte));
+          } else {
+            const spanPalabra = document.createElement("span");
+            spanPalabra.className = "rfl-palabra";
+            spanPalabra.setAttribute("aria-hidden", "true");
+
+            if (dentroDeItalica) {
+              // En itálica se mueve la palabra completa para que el glifo inclinado no se corte
+              spanPalabra.textContent = parte;
+              elementosAnimables.push(spanPalabra);
+            } else {
+              Array.from(parte).forEach(function (caracter) {
+                const spanLetra = document.createElement("span");
+                spanLetra.className = "rfl-letra";
+                spanLetra.textContent = caracter;
+                spanPalabra.appendChild(spanLetra);
+                elementosAnimables.push(spanLetra);
+              });
+            }
+
+            fragmento.appendChild(spanPalabra);
+          }
+        });
+
+        nodoPadre.replaceChild(fragmento, hijo);
+      } else if (hijo.nodeType === Node.ELEMENT_NODE) {
+        const esItalica = dentroDeItalica || hijo.tagName === "EM";
+        envolverNodosTexto(hijo, esItalica);
+      }
+    });
+  }
+
+  bloquesPincel.forEach(function (bloque) {
+    const textoAccesible = bloque.textContent.replace(/\s+/g, " ").trim();
+    bloque.setAttribute("aria-label", textoAccesible);
+    envolverNodosTexto(bloque, false);
+  });
+
+  const radioPincel = 72;
+  const elevacionMaxima = 7;
+
+  // Posiciones medidas en coordenadas del documento. Se miden una vez
+  // (y al cambiar el tamaño o refrescar ScrollTrigger), no en cada movimiento.
+  let posiciones = [];
+  const desplazamientoActual = new Map();
+
+  function medirLetras() {
+    posiciones = elementosAnimables.map(function (elemento) {
+      const rect = elemento.getBoundingClientRect();
+      const offset = desplazamientoActual.get(elemento) || 0;
+      return {
+        elemento: elemento,
+        x: rect.left + window.scrollX + rect.width * 0.5,
+        y: rect.top + window.scrollY + rect.height * 0.5 - offset
+      };
+    });
+  }
+
+  let punteroX = null;
+  let punteroY = null;
+  let cuadroPendiente = false;
+
+  function actualizarPincel() {
+    cuadroPendiente = false;
+
+    const pxDoc = punteroX === null ? null : punteroX + window.scrollX;
+    const pyDoc = punteroY === null ? null : punteroY + window.scrollY;
+
+    posiciones.forEach(function (posicion) {
+      let objetivo = 0;
+
+      if (pxDoc !== null) {
+        const dx = pxDoc - posicion.x;
+        const dy = pyDoc - posicion.y;
+
+        if (Math.abs(dx) < radioPincel && Math.abs(dy) < radioPincel) {
+          const distancia = Math.hypot(dx, dy);
+          if (distancia < radioPincel) {
+            const proporcion = distancia / radioPincel;
+            const ondaSuave = 0.5 * (1 + Math.cos(Math.PI * proporcion));
+            objetivo = -elevacionMaxima * ondaSuave;
+          }
+        }
+      }
+
+      const previo = desplazamientoActual.get(posicion.elemento) || 0;
+      if (objetivo === previo) return;
+
+      desplazamientoActual.set(posicion.elemento, objetivo);
+      gsap.to(posicion.elemento, {
+        y: objetivo,
+        duration: objetivo === 0 ? 0.65 : 0.35,
+        ease: objetivo === 0 ? "power3.out" : "power2.out",
+        overwrite: "auto"
+      });
+    });
+  }
+
+  function pedirActualizacion() {
+    if (!cuadroPendiente) {
+      cuadroPendiente = true;
+      window.requestAnimationFrame(actualizarPincel);
+    }
+  }
+
+  window.addEventListener(
+    "pointermove",
+    function (evento) {
+      if (evento.pointerType !== "mouse") return;
+      punteroX = evento.clientX;
+      punteroY = evento.clientY;
+      pedirActualizacion();
+    },
+    { passive: true }
+  );
+
+  // El mouse sale de la ventana: se devuelven todas las letras a su lugar
+  window.addEventListener("pointerout", function (evento) {
+    if (evento.relatedTarget) return;
+    punteroX = null;
+    punteroY = null;
+    pedirActualizacion();
+  });
+
+  let temporizadorResize = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(temporizadorResize);
+    temporizadorResize = setTimeout(medirLetras, 200);
+  });
+
+  ScrollTrigger.addEventListener("refreshInit", medirLetras);
+
+  medirLetras();
 }
 
 // ---------- Movimientos al deslizar ----------
@@ -226,6 +387,7 @@ window.scrollTo(0, 0);
 dividirCita();
 
 if (menosMovimiento) {
+  controlarEncabezado();
   document.fonts.ready.then(ajustarTextos);
 } else {
   activarScrollSuave();
@@ -253,6 +415,11 @@ if (menosMovimiento) {
   } else {
     document.fonts.ready.then(ajustarTextos);
   }
+}
+
+// El pincel va después de cargar fuentes para medir bien las letras
+if (!menosMovimiento) {
+  document.fonts.ready.then(activarPincel);
 }
 
 window.addEventListener("resize", function () {
