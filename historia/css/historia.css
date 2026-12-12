@@ -40,9 +40,12 @@
 
 .cabecera-titulo {
   margin: 0 0 1.75rem;
-  font-size: clamp(2.8rem, 8.5vw, 7.2rem);
+  font-size: clamp(2.1rem, 8.5vw, 7.2rem);
+  font-stretch: 100%;
   line-height: 0.94;
   text-transform: uppercase;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .cabecera-bajada {
