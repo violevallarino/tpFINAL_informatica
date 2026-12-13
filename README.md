@@ -53,5 +53,6 @@ Durante el desarrollo se utilizaron **Gemini** y **Claude** como herramientas de
 
 ## Documentación y presentación
 
-- **PDF de documentación y bitácora del proyecto** [](https://github.com/violevallarino/tpFINAL_informatica/blob/main/Documentación%20FINAL%20Vallarino%20Violeta.pdf)
-- **Apoyo visual para la defensa oral** [](https://github.com/violevallarino/tpFINAL_informatica/blob/main/Presentacion_Defensa_Divididos_UNA2026.pdf)
+- **PDF de documentación y bitácora del proyecto** https://github.com/violevallarino/tpFINAL_informatica/blob/main/Documentación%20FINAL%20Vallarino%20Violeta.pdf
+- **Apoyo visual para la defensa oral** []
+https://github.com/violevallarino/tpFINAL_informatica/blob/main/Presentacion_Defensa_Divididos_UNA2026.pdf
