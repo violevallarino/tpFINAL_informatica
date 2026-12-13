@@ -1,0 +1,123 @@
+/* ==========================================================
+   Divididos | css/librerias.css
+   Personalizaciones sobre Bootstrap 5.3.
+   Cargar después de Bootstrap y antes de css/estilos.css.
+   ========================================================== */
+
+/* ---------- Encabezado: componentes de Bootstrap ---------- */
+.encabezado .navbar {
+  min-height: var(--alto-encabezado);
+  padding: 0 var(--margen);
+}
+
+.encabezado .container-fluid {
+  padding: 0;
+}
+
+.encabezado .navbar-brand {
+  margin: 0;
+  color: inherit;
+  font-family: var(--fuente-ancha);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.encabezado .nav-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  box-shadow: none;
+}
+
+/* Menú móvil (base) */
+.encabezado .navbar-collapse {
+  margin: 0 calc(var(--margen) * -1);
+  padding: 1rem var(--margen) 1.5rem;
+  background-color: var(--fondo);
+  border-bottom: 1px solid var(--filete);
+  max-height: calc(100vh - var(--alto-encabezado));
+  overflow-y: auto;
+}
+
+.encabezado .navbar-nav .nav-link {
+  color: var(--tinta);
+  padding: 0.6rem 0;
+}
+
+.encabezado .navbar-nav .dropdown-menu {
+  min-width: 0;
+  margin: 0 0 0.5rem;
+  padding: 0 0 0 1rem;
+  border: 0;
+  background-color: transparent;
+}
+
+.encabezado .dropdown-menu {
+  --bs-dropdown-link-hover-bg: var(--tinta);
+  --bs-dropdown-link-hover-color: var(--fondo);
+  --bs-dropdown-link-active-bg: var(--tinta);
+  min-width: 17rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  border: 1px solid var(--filete);
+  border-radius: 0;
+  background-color: var(--fondo);
+}
+
+.encabezado .dropdown-item {
+  padding: 0.65rem 1.25rem;
+  color: var(--tinta);
+  font-size: 0.95rem;
+}
+
+.encabezado .dropdown-item:hover,
+.encabezado .dropdown-item:focus-visible,
+.encabezado .dropdown-item.active,
+.encabezado .dropdown-item:active {
+  background-color: var(--tinta);
+  color: var(--fondo);
+}
+
+.encabezado .dropdown-item .dato {
+  margin-right: 0.5rem;
+  color: var(--filete);
+}
+
+.encabezado .dropdown-item:hover .dato,
+.encabezado .dropdown-item:focus-visible .dato,
+.encabezado .dropdown-item.active .dato,
+.encabezado .dropdown-item:active .dato {
+  color: var(--acento);
+}
+
+@media (min-width: 768px) {
+  .encabezado .navbar-collapse {
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    border-bottom: 0;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .encabezado .navbar-nav .nav-link {
+    padding: 0.5rem 0 0.5rem 2rem;
+    color: inherit;
+    font-size: 0.9rem;
+  }
+
+  .encabezado .navbar-nav .nav-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--acento);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .encabezado .navbar-nav .dropdown-menu {
+    min-width: 17rem;
+    margin: 0.5rem 0 0;
+    padding: 0.5rem 0;
+    border: 1px solid var(--filete);
+    background-color: var(--fondo);
+  }
+}
