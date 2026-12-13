@@ -5,7 +5,8 @@ Sitio web documental dedicado a la trayectoria artística, territorial y discurs
 - **Estudiante** Violeta Vallarino
 - **Materia** Informática General (Cátedra Drelichman, Paleo, Nadel, Morales)
 - **Carrera y Universidad** Artes Multimediales — Universidad Nacional de las Artes (UNA), 2026
-- **Sitio publicado** [Acceder al sitio web en GitHub Pages]([URL_DEL_SITIO_EN_GITHUB_PAGES])
+- **Sitio publicado** []https://violevallarino.github.io/tpFINAL_informatica/
+
 
 ---
 
@@ -52,5 +53,6 @@ Durante el desarrollo se utilizaron **Gemini** y **Claude** como herramientas de
 
 ## Documentación y presentación
 
-- **PDF de documentación y bitácora del proyecto** [Ver documento PDF]([NOMBRE_ARCHIVO_BITACORA.pdf])
-- **Apoyo visual para la defensa oral** [Ver presentación]([NOMBRE_ARCHIVO_PRESENTACION.pdf])
+- **PDF de documentación y bitácora del proyecto** https://github.com/violevallarino/tpFINAL_informatica/blob/main/Documentación%20FINAL%20Vallarino%20Violeta.pdf
+- **Apoyo visual para la defensa oral** []
+https://github.com/violevallarino/tpFINAL_informatica/blob/main/Presentacion_Defensa_Divididos_UNA2026.pdf
